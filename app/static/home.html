@@ -4,121 +4,516 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MyAI · 기능 소개</title>
+  <title>SKT AAI · 기능 소개</title>
   <style>
     :root {
-      --bg: #09111f;
-      --panel: rgba(14, 24, 40, 0.92);
-      --panel-soft: #13233c;
+      --bg: #070e1b;
+      --panel: rgba(13, 24, 42, 0.78);
+      --panel-solid: #0f1c31;
       --border: rgba(148, 163, 184, 0.18);
       --primary: #6ee7f9;
       --primary-2: #9a7bff;
-      --green: #6ee7b7;
       --text: #edf6ff;
       --muted: #9bb1c7;
-      --shadow: 0 20px 60px rgba(9, 17, 31, 0.6);
+      --shadow: 0 24px 70px rgba(2, 6, 14, 0.7);
     }
 
     * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; }
 
     body {
       margin: 0;
       font-family: "Segoe UI", "Noto Sans KR", sans-serif;
       background:
-        radial-gradient(circle at top left, rgba(110, 231, 249, 0.20), transparent 25%),
-        radial-gradient(circle at bottom right, rgba(154, 123, 255, 0.18), transparent 30%),
+        radial-gradient(1200px 600px at 15% -10%, rgba(110, 231, 249, 0.14), transparent 60%),
+        radial-gradient(900px 600px at 100% 110%, rgba(154, 123, 255, 0.16), transparent 60%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
+    #net { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55; }
 
-    /* 1. Top menu bar */
+    /* ---------- Top bar ---------- */
     .topbar {
-      position: sticky; top: 0; z-index: 20;
+      position: sticky; top: 0; z-index: 30;
       backdrop-filter: blur(18px);
-      background: rgba(9, 17, 31, 0.82);
+      background: rgba(7, 14, 27, 0.78);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1280px; margin: 0 auto; padding: 16px 28px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      max-width: 1480px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; cursor: default; outline: none; font-size: 1.12rem; }
     .brand-mark {
-      width: 38px; height: 38px; border-radius: 12px;
+      width: 40px; height: 40px; border-radius: 12px;
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      display: grid; place-items: center; font-size: 18px; box-shadow: var(--shadow);
+      display: grid; place-items: center; font-size: 13px; font-weight: 900; letter-spacing: .02em; color: #04121d;
+      box-shadow: 0 0 24px rgba(110,231,249,.35); transition: transform .4s cubic-bezier(.2,.9,.25,1.4), box-shadow .3s;
     }
-    .menu { display: flex; gap: 8px; }
-    .menu a {
-      text-decoration: none; color: var(--text);
-      border: 1px solid var(--border); background: rgba(148,163,184,0.06);
-      border-radius: 999px; padding: 9px 16px; font-size: 0.9rem; transition: 0.15s;
-    }
-    .menu a:hover { border-color: var(--primary); background: rgba(110,231,249,0.10); }
-
-    /* Title section */
-    .title-wrap { max-width: 1280px; margin: 0 auto; padding: 40px 28px 10px; text-align: center; }
-    .title-wrap h1 {
-      margin: 0; font-size: 2.2rem; letter-spacing: 0.01em;
+    .brand .aai { display: inline-flex; vertical-align: bottom; }
+    .brand .aai span { display: inline-block; white-space: nowrap; overflow: hidden; transition: max-width .45s ease, opacity .3s ease, transform .45s ease; }
+    .brand .aai .short { max-width: 60px; }
+    .brand .aai .long {
+      max-width: 0; opacity: 0; transform: translateY(6px);
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .title-wrap p { margin: 10px 0 0; color: var(--muted); font-size: 1.05rem; }
+    .brand:hover .brand-mark, .brand:focus-visible .brand-mark { transform: rotate(-8deg) scale(1.1); box-shadow: 0 0 34px rgba(110,231,249,.6); }
+    .brand:hover .aai .short, .brand:focus-visible .aai .short { max-width: 0; opacity: 0; transform: translateY(-6px); }
+    .brand:hover .aai .long, .brand:focus-visible .aai .long { max-width: 160px; opacity: 1; transform: none; }
+    .menu { display: flex; gap: 8px; flex-wrap: wrap; }
+    .menu a {
+      text-decoration: none; color: var(--text);
+      border: 1px solid var(--border); background: rgba(148,163,184,0.06);
+      border-radius: 999px; padding: 7px 15px; font-size: 0.88rem; transition: 0.15s;
+    }
+    .menu a:hover { border-color: var(--primary); background: rgba(110,231,249,0.10); }
 
-    /* 2 & 3. Three vertical cards with flow images */
-    .cards {
-      max-width: 1100px; margin: 0 auto; padding: 28px;
-      display: grid; grid-template-columns: 1fr; gap: 24px;
+    main { position: relative; z-index: 1; }
+
+    /* ---------- Scene: building + link + SKT ---------- */
+    .scene {
+      max-width: 1480px; margin: 22px auto 28px; padding: 0 20px;
+      display: grid; grid-template-columns: 1fr; grid-template-rows: auto auto; align-items: stretch;
     }
 
-    .card {
-      display: flex; flex-direction: column;
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 22px; box-shadow: var(--shadow);
-      overflow: hidden; text-decoration: none; color: inherit;
-      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    .building {
+      position: relative; container: bld / inline-size;
+      border-radius: 26px; padding: 20px 22px 24px;
+      background:
+        linear-gradient(160deg, rgba(30, 64, 104, 0.55), rgba(10, 22, 40, 0.75) 45%, rgba(18, 30, 60, 0.7));
+      border: 1px solid rgba(110, 231, 249, 0.22);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.06);
     }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary);
-      box-shadow: 0 26px 70px rgba(9,17,31,0.75);
+    .building::before { /* blueprint grid */
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(110,231,249,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110,231,249,0.05) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
     }
+    .bld-head {
+      position: absolute; left: 14px; top: 12px; z-index: 3; display: flex; align-items: center; gap: 14px; text-align: left;
+      cursor: pointer; outline: none; padding: 8px 14px 10px 10px; border-radius: 16px; border: 1px solid transparent;
+      transition: background .3s, border-color .3s, box-shadow .3s, transform .35s cubic-bezier(.2,.9,.25,1.4);
+    }
+    .bld-head:hover, .bld-head:focus-visible {
+      background: rgba(110,231,249,.08); border-color: rgba(110,231,249,.45);
+      box-shadow: 0 0 30px rgba(110,231,249,.25); transform: translateY(-2px);
+    }
+    .rm-pill {
+      display: inline-block; vertical-align: middle; margin-left: 8px; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.72rem; letter-spacing: .04em; font-weight: 800; color: #04121d;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2)); -webkit-text-fill-color: #04121d;
+      animation: nudge 2.4s ease-in-out infinite;
+    }
+    @keyframes nudge { 0%, 70%, 100% { transform: translateX(0); } 80% { transform: translateX(4px); } 90% { transform: translateX(0); } }
+    .bld-sub { font-size: 0.62em; letter-spacing: 0.02em; margin-left: 4px; }
+    .bld-head h2 {
+      margin: 0; font-size: clamp(1.35rem, 2.4vw, 2rem); letter-spacing: 0.06em; font-weight: 800;
+      background: linear-gradient(120deg, #fff, #bfefff 60%, var(--primary));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .bld-svc { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: svc; }
+    .bld-svc li { counter-increment: svc; color: #c4d6e8; font-size: 0.95rem; line-height: 1.6; }
+    .bld-svc li::before { content: counter(svc) ") "; color: var(--primary); font-weight: 700; }
+    .bld-icon { width: 46px; height: 46px; color: var(--primary); flex: none; filter: drop-shadow(0 0 10px rgba(110,231,249,.5)); }
 
-    .card-left { display: flex; flex-direction: column; padding: 20px 22px 8px; }
-    .card-head h2 { margin: 0; font-size: 1.35rem; }
-    .card-head .tag { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-    .card-desc { margin: 12px 0 6px; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
-
-    /* Two images side by side (연동망 왼쪽, 순서도 오른쪽) */
-    /* 열 비율 1 : 1.45 = Block Diagram(1172x816)과 Call Flow(1800x864)의 가로세로비 차이를 맞춰 두 이미지 높이를 같게 함 */
-    .card-images { display: grid; grid-template-columns: 1fr 1.45fr; gap: 12px; padding: 12px 16px; align-items: start; }
-    .card-img { display: flex; flex-direction: column; min-width: 0; }
-    .card-img .img-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; text-align: center; }
-    .card-img img {
-      width: 100%; height: auto; display: block;
-      border-radius: 12px; border: 1px solid var(--border);
-      background: #ffffff; /* PPT 기반 흰 배경 다이어그램 */
+    /* Stage holds ring + rollover cards */
+    .stage {
+      --ring: clamp(440px, min(calc(100cqw - 80px), calc(100vh - 140px)), 960px);
+      position: relative; height: calc(var(--ring) + 16px);
     }
-    @media (max-width: 760px) {
-      .card-images { grid-template-columns: 1fr; }
+    .ring-box {
+      position: absolute; left: 50%; top: 50%; width: var(--ring); aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      container: ring / inline-size;
     }
+    .ring-box > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
-    .card-cta {
-      margin: auto 22px 22px; text-align: center;
-      border-radius: 12px; padding: 12px; font-weight: 700; color: #04121d;
+    /* ----- Segments ----- */
+    .seg { cursor: pointer; outline: none; transform-origin: 400px 400px; transition: transform 0.5s cubic-bezier(.2,.9,.25,1.45), filter 0.35s; }
+    .seg .hi { fill-opacity: 0; transition: fill-opacity 0.35s; }
+    .seg .edge { stroke-opacity: 0.55; transition: stroke-opacity 0.3s, stroke-width 0.3s; }
+    .seg.on { filter: drop-shadow(0 0 10px var(--c)) drop-shadow(0 0 40px var(--c)); }
+    .seg.on .hi { fill-opacity: 0.34; animation: flash .7s ease-out; }
+    /* 1s roll-over wait: segment "charges up" so the user sees it is about to open */
+    .seg.pending .hi { fill-opacity: 0.22; transition: fill-opacity 1s linear; }
+    .seg.pending .edge { stroke-opacity: 1; stroke-width: 3; }
+    .seg.on .edge { stroke-opacity: 1; stroke-width: 5; stroke: #fff; }
+    @keyframes flash { 0% { fill-opacity: 0.9; } 100% { fill-opacity: 0.34; } }
+    .ring-box.has-on .seg:not(.on) { filter: saturate(0.6) brightness(0.7); }
+    .wave { fill: none; stroke: var(--c); stroke-width: 3; opacity: 0; }
+    .seg.on .wave { animation: wave 1.8s ease-out infinite; }
+    .seg.on .wave.w2 { animation-delay: 0.9s; }
+    @keyframes wave { 0% { r: 172px; opacity: 0.9; stroke-width: 5; } 100% { r: 395px; opacity: 0; stroke-width: 1; } }
+
+    .spin { transform-box: fill-box; transform-origin: center; animation: spin 40s linear infinite; }
+    .spin.fast { animation-duration: 9s; }
+    .spin.rev { animation-direction: reverse; animation-duration: 60s; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 3.2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: .35; transform: scale(1); } 50% { opacity: .75; transform: scale(1.05); } }
+
+    /* ----- Labels over segments ----- */
+    .label {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 27cqw; text-align: center; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; gap: 0.8cqw;
+      transition: transform 0.45s cubic-bezier(.2,.9,.25,1.2);
+    }
+    .label .icon { width: 10cqw; height: 10cqw; color: var(--c); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c) 60%, transparent)); transition: transform .45s; }
+    .label .icon svg { width: 100%; height: 100%; display: block; }
+    .label .t { font-weight: 800; font-size: max(14px, 3.3cqw); line-height: 1.1; letter-spacing: 0.01em; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+    .label .s { color: #c4d6e8; font-size: max(10px, 1.6cqw); line-height: 1.35; opacity: .85; }
+    .label.on .icon { color: #fff; filter: drop-shadow(0 0 14px var(--c)) drop-shadow(0 0 4px var(--c)); transform: translateY(-0.8cqw) scale(1.2); animation: bob 1.4s ease-in-out .45s infinite; }
+    @keyframes bob { 50% { transform: translateY(-1.8cqw) scale(1.2); } }
+    .label.on .t { color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.75), 0 0 22px var(--c); }
+    .label.on .s { color: #fff; opacity: 1; font-weight: 600; text-shadow: 0 1px 4px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.6); }
+    @container ring (max-width: 430px) { .label .s { display: none; } .label .icon { width: 12cqw; height: 12cqw; } }
+
+    /* ----- Core ----- */
+    .core { cursor: pointer; outline: none; }
+    .core-label {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 34cqw; text-align: center; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; gap: 0.9cqw;
+    }
+    .core-label .chip {
+      font-size: max(9px, 1.35cqw); letter-spacing: 0.14em; color: #04121d; font-weight: 800;
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      padding: 0.35cqw 1.5cqw; border-radius: 999px;
+    }
+    .core-label .vis { width: 27cqw; }
+    .core-label .vis svg { width: 100%; height: auto; display: block; }
+    .core-label .t1 { font-weight: 800; font-size: max(12px, 2.6cqw); }
+    .core-label .t2 {
+      font-weight: 800; font-size: max(11px, 2.1cqw);
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .led { animation: blink 1.4s steps(2, jump-none) infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+    .gpu-glow { animation: glow 2.4s ease-in-out infinite; }
+    @keyframes glow { 50% { opacity: .35; } }
+
+    /* ----- Rollover cards ----- */
+    .pcard {
+      --c: var(--primary);
+      position: absolute; width: min(calc(50% + 16px), 800px); z-index: 5;
+      max-height: 100%; overflow-y: auto;
+      background: linear-gradient(160deg, rgba(22, 38, 64, 0.94), rgba(10, 19, 34, 0.96));
+      border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+      border-radius: 24px; padding: 26px 28px 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 40px color-mix(in srgb, var(--c) 18%, transparent);
+      backdrop-filter: blur(14px);
+      opacity: 0; filter: blur(8px); pointer-events: none;
+      transition: opacity .35s ease, transform .45s cubic-bezier(.2,.9,.25,1.15), filter .35s ease;
+    }
+    .pcard::before { /* accent bar */
+      content: ""; position: absolute; left: 16px; right: 16px; top: 0; height: 3px; border-radius: 0 0 3px 3px;
+      background: linear-gradient(90deg, transparent, var(--c), transparent);
+    }
+    /* card docks on the half opposite the hovered segment, so the popped segment stays visible */
+    .pcard.dock-l { left: 0; top: 50%; transform: translate(-60px, -50%) scale(.92); }
+    .pcard.dock-r { right: 0; top: 50%; transform: translate(60px, -50%) scale(.92); }
+    .pcard.show { opacity: 1; filter: none; transform: translate(0, -50%); pointer-events: auto; }
+    .pc-head { display: flex; align-items: center; gap: 12px; }
+    .pc-head { gap: 16px; }
+    .pc-head .icon { width: 66px; height: 66px; color: var(--c); flex: none; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 60%, transparent)); }
+    .pc-head .icon svg { width: 100%; height: 100%; display: block; }
+    .pc-head h3 { margin: 0; font-size: 2rem; line-height: 1.15; }
+    .pc-head .tag { color: var(--c); font-size: 1.08rem; margin-top: 4px; font-weight: 600; }
+    .pc-x { display: none; margin-left: auto; align-self: flex-start; background: none; border: 1px solid var(--border); color: var(--text); width: 30px; height: 30px; border-radius: 8px; }
+    .pc-desc { margin: 18px 0 18px; font-size: 1.16rem; line-height: 1.7; color: #e3eef8; }
+    .pc-fig { margin: 0; position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #fff; }
+    .pc-fig img { width: 100%; display: block; }
+    .pc-fig figcaption {
+      position: absolute; left: 8px; top: 8px; font-size: 0.7rem; font-weight: 700; color: #fff;
+      background: rgba(7,14,27,.78); padding: 3px 8px; border-radius: 999px;
+    }
+    .pc-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .pc-actions button, .pc-actions a {
+      flex: 1; text-align: center; text-decoration: none; cursor: pointer; font: inherit; font-size: 1.1rem; font-weight: 700;
+      border-radius: 14px; padding: 15px; border: 1px solid var(--border); background: rgba(148,163,184,.08); color: var(--text);
+      transition: .2s;
+    }
+    .pc-actions button:hover { border-color: var(--c); }
+    .pc-actions a { background: var(--c); color: #04121d; border-color: transparent; }
+    .pc-actions a:hover { filter: brightness(1.1); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 50%, transparent); }
+
+
+    /* ----- 투자 및 수익표 panel (top-right of building) ----- */
+    .rev {
+      position: absolute; right: 14px; top: 12px; z-index: 3; display: flex; align-items: center; gap: 14px; text-align: right;
+      cursor: pointer; outline: none; padding: 8px 10px 10px 14px; border-radius: 16px; border: 1px solid transparent;
+      transition: background .3s, border-color .3s, box-shadow .3s, transform .35s cubic-bezier(.2,.9,.25,1.4);
+    }
+    .rev:hover, .rev:focus-visible {
+      background: rgba(251,191,36,.07); border-color: rgba(251,191,36,.45);
+      box-shadow: 0 0 30px rgba(251,191,36,.2); transform: translateY(-2px);
+    }
+    .rev h3 {
+      margin: 0; font-size: clamp(1.1rem, 1.8vw, 1.5rem); font-weight: 800; letter-spacing: .03em;
+      background: linear-gradient(120deg, #fff, #fde68a 70%, #fbbf24);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .rev .rm-pill { margin: 0 8px 0 0; background: linear-gradient(135deg, #fde68a, #fbbf24); }
+    .rev-list { margin: 6px 0 0; padding: 0; list-style: none; }
+    .rev-list li { color: #c4d6e8; font-size: 0.92rem; line-height: 1.6; }
+    .rev-list li::after { content: " ●"; color: #fbbf24; font-size: .6em; vertical-align: middle; }
+    .rev-icon { width: 46px; height: 46px; color: #fbbf24; flex: none; filter: drop-shadow(0 0 10px rgba(251,191,36,.45)); }
+
+    /* narrow building: cards become a bottom sheet */
+    @container bld (max-width: 1000px) {
+      .bld-head, .rev { position: static; }
+      .rev { justify-content: flex-start; text-align: left; flex-direction: row-reverse; margin-top: 4px; }
+      .rev-list li::after { content: none; }
+      .rev-list li::before { content: "● "; color: #fbbf24; font-size: .6em; vertical-align: middle; }
+      .stage { --ring: min(640px, calc(100cqw - 8px)); height: calc(var(--ring) + 16px); margin-top: 8px; }
+      .pcard {
+        position: fixed; left: 50% !important; right: auto !important; top: auto !important; bottom: 14px !important;
+        width: min(480px, calc(100vw - 28px)); max-height: calc(100vh - 90px); overflow-y: auto; z-index: 40;
+        transform: translate(-50%, 30px) scale(.97) !important;
+      }
+      .pcard.show { transform: translate(-50%, 0) !important; }
+      .pc-x { display: block; }
+    }
+
+    /* ----- Link to SKT ----- */
+    .link { position: relative; display: flex; align-items: center; justify-content: center; }
+    .link .track {
+      position: relative; width: 100%; height: 3px; border-radius: 3px;
+      background: linear-gradient(90deg, rgba(110,231,249,.7), rgba(154,123,255,.7));
+      box-shadow: 0 0 12px rgba(110,231,249,.5);
+    }
+    .link .pkt {
+      position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+      background: #fff; box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+      animation: toR 2.2s linear infinite;
+    }
+    .link .pkt.b { animation-name: toL; animation-delay: 1.1s; box-shadow: 0 0 10px var(--primary-2), 0 0 20px var(--primary-2); }
+    @keyframes toR { from { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } to { left: 100%; opacity: 0; } }
+    @keyframes toL { from { left: 100%; opacity: 0; } 15%, 85% { opacity: 1; } to { left: 0; opacity: 0; } }
+    .link .cap {
+      position: absolute; top: calc(50% - 30px); left: 50%; transform: translateX(-50%); white-space: nowrap;
+      font-size: 0.72rem; color: var(--muted); letter-spacing: .04em;
+    }
+
+    .skt {
+      position: relative; border-radius: 22px; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 20px 12px;
+      background: linear-gradient(180deg, rgba(30, 64, 104, 0.6), rgba(12, 24, 44, 0.85));
+      border: 1px solid rgba(154,123,255,.3); box-shadow: var(--shadow);
+    }
+    .skt::after { /* moving light */
+      content: ""; position: absolute; left: -50%; right: -50%; height: 40%; top: -40%;
+      background: linear-gradient(180deg, transparent, rgba(154,123,255,.18), transparent);
+      animation: scan 4.5s ease-in-out infinite;
+    }
+    @keyframes scan { to { top: 110%; } }
+    .skt .big {
+      font-size: 2.3rem; font-weight: 900; letter-spacing: .06em;
+      background: linear-gradient(135deg, #fff, var(--primary-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .skt .ico { width: 54px; height: 54px; color: var(--primary-2); }
+    .skt .sub { color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+
+    /* SKT sits below the building, linked vertically */
+    .link .track { width: 3px; height: 100%; background: linear-gradient(180deg, rgba(110,231,249,.7), rgba(154,123,255,.7)); }
+    .link .pkt { top: 0; left: 50%; margin: -4.5px 0 0 -4.5px; animation-name: toD; }
+    .link .pkt.b { animation-name: toU; }
+    @keyframes toD { from { top: 0; opacity: 0; } 15%, 85% { opacity: 1; } to { top: 100%; opacity: 0; } }
+    @keyframes toU { from { top: 100%; opacity: 0; } 15%, 85% { opacity: 1; } to { top: 0; opacity: 0; } }
+    .link .cap { top: 50%; left: calc(50% + 12px); transform: translateY(-50%); line-height: 1; }
+    .link .pkt { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; animation-duration: 1.4s; }
+    .skt { flex-direction: row; padding: 10px 22px; gap: 16px; }
+    .skt .ico { width: 38px; height: 38px; }
+    .skt .big { font-size: 1.9rem; line-height: 1.1; }
+    .skt .sub { font-size: 0.98rem; color: #c4d6e8; }
+
+    /* top row: SKT (left) + Public AI (right), each linked down to the building */
+    .top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .top-col { display: flex; flex-direction: column; min-width: 0; }
+    .top-col .skt { flex: 1; flex-wrap: wrap; }
+    .top-col .link { height: 28px; }
+    .skt.pai { border-color: rgba(110,231,249,.35); }
+    .skt.pai::after { background: linear-gradient(180deg, transparent, rgba(110,231,249,.16), transparent); animation-delay: 2.2s; }
+    .skt.pai .ico { color: var(--primary); }
+    .skt.pai .big { background: linear-gradient(135deg, #fff, var(--primary)); -webkit-background-clip: text; background-clip: text; }
+    .skt.pai .sub { font-size: 0.9rem; }
+    @media (max-width: 700px) {
+      .top-row { gap: 10px; }
+      .skt { padding: 10px 12px; gap: 6px 10px; }
+      .skt .big { font-size: 1.4rem; }
+      .skt .sub { font-size: 0.8rem; flex-basis: 100%; }
+    }
+
+    .hint { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 0.86rem; margin: 0 16px 36px; }
+    .hint b { color: var(--text); font-weight: 600; }
+
+    /* ---------- Detail modal ---------- */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 60; background: rgba(3, 8, 16, 0.72);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; animation: fade .25s ease; }
+    @keyframes fade { from { opacity: 0; } }
+    .modal {
+      width: min(1120px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; overscroll-behavior: contain;
+      background: linear-gradient(160deg, #13243d, #0b1628); border: 1px solid var(--border); border-top: 4px solid var(--c);
+      border-radius: 20px; box-shadow: var(--shadow), 0 0 60px color-mix(in srgb, var(--c) 20%, transparent); padding: 26px 28px;
+      animation: pop .35s cubic-bezier(.2,.9,.25,1.2);
+    }
+    @keyframes pop { from { transform: translateY(16px) scale(0.95); opacity: 0; } }
+    .m-head { display: flex; align-items: center; gap: 16px; }
+    .m-head .icon { width: 60px; height: 60px; flex: none; color: var(--c); }
+    .m-head .icon svg { width: 100%; height: 100%; display: block; }
+    .m-head h2 { margin: 0; font-size: 1.5rem; }
+    .m-head .tag { color: var(--c); font-size: 0.92rem; margin-top: 4px; }
+    .m-close {
+      margin-left: auto; align-self: flex-start; background: none; border: 1px solid var(--border);
+      color: var(--text); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font-size: 18px;
+    }
+    .m-close:hover { border-color: var(--c); }
+    .m-desc { color: #cfe0f0; line-height: 1.7; margin: 18px 0 6px; }
+    .m-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
+    .m-box { background: rgba(148,163,184,0.06); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; }
+    .m-box h3 { margin: 0 0 8px; font-size: 0.95rem; color: var(--c); }
+    .m-box ol, .m-box ul { margin: 0; padding-left: 20px; line-height: 1.75; font-size: 0.92rem; color: #d7e5f2; }
+    /* diagrams stacked vertically, one per row, full width */
+    .m-imgs { display: flex; flex-direction: column; gap: 26px; margin-top: 22px; }
+    .m-imgs figure { margin: 0; }
+    .m-imgs figcaption {
+      font-size: 1rem; font-weight: 700; color: var(--c); margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .m-imgs figcaption::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--c); }
+    .m-imgs img { width: 100%; display: block; background: #fff; border-radius: 12px; border: 1px solid var(--border); }
+    /* action bar stays pinned to the bottom of the scrolling popup */
+    .m-actions {
+      position: sticky; bottom: -26px; z-index: 2;
+      display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap;
+      margin: 24px -28px -26px; padding: 14px 28px 20px;
+      background: linear-gradient(180deg, rgba(11,22,40,.85), #0b1628 40%);
+      border-top: 1px solid var(--border); backdrop-filter: blur(8px);
+    }
+    .btn {
+      text-decoration: none; border-radius: 12px; padding: 12px 22px; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 0.95rem; font-family: inherit;
+    }
+    .btn.go { color: #04121d; border: none; background: var(--c); }
+    .btn.go:hover { filter: brightness(1.08); }
+    /* ---------- 투자 및 수익표 popup ---------- */
+    .inv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .inv { border-radius: 14px; padding: 14px 18px; border: 1px solid color-mix(in srgb, var(--k) 40%, transparent); background: color-mix(in srgb, var(--k) 9%, transparent); }
+    .inv h4 { margin: 0 0 8px; font-size: 1.02rem; color: var(--k); }
+    .inv ul { margin: 0; padding-left: 18px; font-size: .92rem; line-height: 1.7; color: #d7e5f2; }
+    .rv-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); }
+    .rv-table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: .92rem; }
+    .rv-table th {
+      text-align: left; padding: 12px 14px; font-size: .8rem; letter-spacing: .04em; color: #04121d; font-weight: 800;
+      background: linear-gradient(135deg, #fde68a, #fbbf24);
+    }
+    .rv-table td { padding: 13px 14px; border-top: 1px solid var(--border); vertical-align: top; line-height: 1.6; color: #d7e5f2; }
+    .rv-table tbody tr { animation: rise .45s cubic-bezier(.2,.9,.25,1.2) both; }
+    .rv-table tbody tr:hover td { background: rgba(251,191,36,.06); }
+    .rv-table .no { width: 44px; text-align: center; font-weight: 900; color: #fbbf24; font-size: 1.1rem; }
+    .rv-table .name { font-weight: 800; color: #fff; white-space: nowrap; }
+    .rv-table .name small { display: block; font-weight: 500; color: var(--muted); font-size: .76rem; margin-top: 2px; }
+    .rv-table .kind span { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .76rem; font-weight: 700; color: #04121d; background: var(--k); white-space: nowrap; }
+    .rv-table .amt { text-align: right; white-space: nowrap; color: var(--muted); font-style: italic; }
+    .rv-table tfoot td { font-weight: 800; color: #fff; background: rgba(251,191,36,.08); border-top: 2px solid rgba(251,191,36,.5); }
+    @media (max-width: 760px) { .inv-row { grid-template-columns: 1fr; } }
+
+    /* ---------- RoadMap popup ---------- */
+    .modal.wide { width: min(1180px, 100%); }
+    .rm-sec { margin-top: 22px; }
+    .rm-sec > h3 { margin: 0 0 12px; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+    .rm-sec > h3 .no { font-size: .72rem; font-weight: 800; letter-spacing: .08em; color: #04121d; background: var(--c); padding: 3px 9px; border-radius: 999px; }
+    .rm-sec > h3 small { color: var(--muted); font-weight: 400; font-size: .85rem; }
+    .done-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .done {
+      display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px;
+      background: color-mix(in srgb, var(--k) 10%, transparent); border: 1px solid color-mix(in srgb, var(--k) 40%, transparent);
+    }
+    .done .icon { width: 34px; height: 34px; color: var(--k); flex: none; }
+    .done .icon svg { width: 100%; height: 100%; display: block; }
+    .done b { display: block; font-size: .95rem; }
+    .done span { font-size: .78rem; color: var(--muted); }
+    .done .ok { margin-left: auto; font-size: .7rem; font-weight: 800; color: #04121d; background: #6ee7b7; padding: 2px 7px; border-radius: 6px; }
+    .top5 { display: grid; gap: 12px; }
+    .idea {
+      display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 16px 18px; border-radius: 16px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--k) 12%, transparent), rgba(148,163,184,.04));
+      border: 1px solid color-mix(in srgb, var(--k) 35%, transparent); border-left: 4px solid var(--k);
+      animation: rise .45s cubic-bezier(.2,.9,.25,1.2) both;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+    .idea .rank {
+      width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center;
+      font-size: 1.5rem; font-weight: 900; color: #04121d; background: var(--k); box-shadow: 0 0 20px color-mix(in srgb, var(--k) 45%, transparent);
+    }
+    .idea h4 { margin: 0; font-size: 1.15rem; }
+    .idea .one { margin: 4px 0 10px; color: #d7e5f2; font-size: .95rem; line-height: 1.6; }
+    .idea .grid3 { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px; }
+    .idea .cell { background: rgba(7,14,27,.45); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
+    .idea .cell b { display: block; font-size: .75rem; color: var(--k); letter-spacing: .04em; margin-bottom: 4px; }
+    .idea .cell ul { margin: 0; padding-left: 16px; font-size: .85rem; line-height: 1.6; color: #d7e5f2; }
+    .idea .cell p { margin: 0; font-size: .85rem; line-height: 1.6; color: #d7e5f2; }
+    .idea .tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .idea .tags span { font-size: .72rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; position: relative; }
+    .phase { border-radius: 14px; padding: 12px 14px; background: rgba(148,163,184,.06); border: 1px solid var(--border); border-top: 3px solid var(--k); }
+    .phase .p-t { font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--k); }
+    .phase h5 { margin: 4px 0 6px; font-size: 1rem; }
+    .phase ul { margin: 0; padding-left: 16px; font-size: .84rem; line-height: 1.6; color: #d7e5f2; }
+    .rm-note { margin-top: 16px; font-size: .8rem; color: var(--muted); line-height: 1.6; }
+    @media (max-width: 900px) {
+      .done-row, .phases { grid-template-columns: 1fr 1fr; }
+      .idea .grid3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .m-cols { grid-template-columns: 1fr; }
+      .modal { padding: 20px 18px; }
+      .m-actions { bottom: -20px; margin: 20px -18px -20px; padding: 12px 18px 16px; }
+    }
+
+    /* ---------- Click transition (warp) ---------- */
+    .warp {
+      position: fixed; inset: 0; z-index: 100; pointer-events: none; display: grid; place-items: center;
+      clip-path: circle(0px at var(--x, 50%) var(--y, 50%));
+      background:
+        radial-gradient(circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--c, #6ee7f9) 55%, #070e1b) 0%, #070e1b 65%);
+      transition: clip-path .75s cubic-bezier(.7, 0, .2, 1);
+    }
+    .warp.go { clip-path: circle(160vmax at var(--x, 50%) var(--y, 50%)); pointer-events: auto; }
+    .warp .w-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; opacity: 0; transform: scale(.6); transition: .5s .3s cubic-bezier(.2,.9,.25,1.2); }
+    .warp.go .w-inner { opacity: 1; transform: none; }
+    .warp .w-icon { width: 110px; height: 110px; color: #fff; position: relative; filter: drop-shadow(0 0 24px var(--c)); }
+    .warp .w-icon svg { width: 100%; height: 100%; }
+    .warp .w-ring { position: absolute; inset: -26px; border-radius: 50%; border: 2px solid transparent; border-top-color: #fff; border-right-color: var(--c); animation: spin .9s linear infinite; }
+    .warp .w-title { font-size: 2rem; font-weight: 800; }
+    .warp .w-sub { color: #cfe0f0; font-size: .95rem; letter-spacing: .1em; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 
 <body>
-  <!-- 1. Top menu bar -->
+  <canvas id="net"></canvas>
+
   <div class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">AI</div>
-        <div>MyAI Platform</div>
+      <div class="brand" tabindex="0" title="SKT AAI · Advanced AI" aria-label="SKT AAI (Advanced AI)">
+        <div class="brand-mark">AAI</div>
+        <div>SKT <span class="aai"><span class="short">AAI</span><span class="long">Advanced AI</span></span></div>
       </div>
       <nav class="menu">
         <a href="/demo">MyAI</a>
@@ -129,110 +524,670 @@
     </div>
   </div>
 
-  <!-- Title -->
-  <div class="title-wrap">
-    <h1>MyAI Platform</h1>
-    <p>세 가지 기능을 한곳에서. 카드를 클릭하면 각 기능 화면으로 이동합니다.</p>
+  <main>
+    <div class="scene">
+      <div class="top-row">
+        <div class="top-col">
+          <aside class="skt">
+            <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 36h22a9 9 0 0 0 1-17.9A12 12 0 0 0 14 16a10 10 0 0 0 0 20z"/>
+              <path d="M18 28h12M24 22v12" opacity=".7"/>
+            </svg>
+            <div class="big">SKT</div>
+            <div class="sub">유휴서버 활용 및 GPU, 인프라, 학습 Data 투자</div>
+          </aside>
+          <div class="link" aria-hidden="true">
+            <div class="track"><span class="pkt"></span><span class="pkt b"></span></div>
+            <span class="cap">연동</span>
+          </div>
+        </div>
+
+        <div class="top-col">
+          <aside class="skt pai">
+            <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c5 5 7 11 7 18s-2 13-7 18c-5-5-7-11-7-18s2-13 7-18z" opacity=".8"/>
+            </svg>
+            <div class="big">Public AI</div>
+            <div class="sub">(Copilot, Claude, ChatGPT and so on)</div>
+          </aside>
+          <div class="link" aria-hidden="true">
+            <div class="track"><span class="pkt"></span><span class="pkt b"></span></div>
+            <span class="cap">연동</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="building">
+        <header class="bld-head" id="bldHead" tabindex="0" role="button" aria-label="엔텔스 AI Agent RoadMap 열기">
+          <svg class="bld-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M8 44V10l16-6v40M24 44V16l16 5v23M4 44h40"/>
+            <path d="M13 14h5M13 20h5M13 26h5M13 32h5M29 24h5M29 30h5M29 36h5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h2>엔텔스 삼환빌딩<span class="bld-sub">(AI DATA센터 구축)</span> <span class="rm-pill">RoadMap ›</span></h2>
+            <ol class="bld-svc">
+              <li>서버실 확장 및 보안 안정성, 연 서버 및 AI Agent 유지 보수 투자</li>
+              <li>신규 Agent 기능 개발 투자</li>
+            </ol>
+          </div>
+        </header>
+
+        <aside class="rev" id="revPanel" tabindex="0" role="button" aria-label="엔텔스 투자 및 수익표 열기">
+          <div>
+            <h3><span class="rm-pill">수익표 ›</span> 엔텔스 투자 및 수익표<span class="bld-sub">(RoadMap)</span></h3>
+            <ul class="rev-list" id="revList"></ul>
+          </div>
+          <svg class="rev-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 42h36"/><rect x="9" y="28" width="7" height="14" rx="1.5"/><rect x="21" y="20" width="7" height="22" rx="1.5"/><rect x="33" y="12" width="7" height="30" rx="1.5"/>
+            <path d="M8 20l12-9 9 5 12-10"/><path d="M35 6h6v6"/>
+          </svg>
+        </aside>
+
+        <div class="stage" id="stage">
+          <div class="ring-box" id="ringBox">
+            <svg id="ring" viewBox="0 0 800 800" aria-label="MyAI 기능 구성도"></svg>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="hint">기능 영역에 <b>마우스를 올리면</b> 설명이, <b>클릭하면</b> 해당 기능 화면이 열립니다 · 가운데는 플랫폼 구성, <b>엔텔스 삼환빌딩</b>은 AI Agent RoadMap을 보여줍니다</div>
+  </main>
+
+  <div class="modal-bg" id="modalBg" aria-hidden="true">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"></div>
   </div>
 
-  <!-- 3 functions in a horizontal row; inside each card: 연동망(왼쪽) + 순서도(오른쪽) -->
-  <div class="cards">
-    <a class="card" href="/demo">
-      <div class="card-left">
-        <div class="card-head">
-          <h2>MyAI</h2>
-          <div class="tag">로컬 LLM 기반 개인화 멀티 AI 비서</div>
-        </div>
-        <div class="card-desc">
-          로컬 LLM(Ollama)이 사용자 선호도를 반영해 프롬프트를 만들고, 여러 Public AI에
-          병렬 질의한 뒤 응답을 교차검증·요약해 최종 답변을 제공합니다.
-        </div>
-      </div>
-      <div class="card-images">
-        <div class="card-img">
-          <div class="img-label">연동망 구성도</div>
-          <img src="/static/images/net_myai.png?v=20261130" alt="MyAI 연동망 구성도" />
-        </div>
-        <div class="card-img">
-          <div class="img-label">기능 순서도</div>
-          <img src="/static/images/flow_myai.png?v=20261130" alt="MyAI 순서도" />
-        </div>
-      </div>
-      <div class="card-cta">MyAI 열기 →</div>
-    </a>
-
-    <a class="card" href="/demo_dpi">
-      <div class="card-left">
-        <div class="card-head">
-          <h2>DPI 기능</h2>
-          <div class="tag">로컬 LLM 프롬프트 재작성</div>
-        </div>
-        <div class="card-desc">
-          원본 질문을 로컬 LLM이 더 정교한 프롬프트로 재작성한 뒤 Public AI에 전달해
-          응답 품질을 끌어올리고 결과를 정리해 보여줍니다.
-        </div>
-      </div>
-      <div class="card-images">
-        <div class="card-img">
-          <div class="img-label">연동망 구성도</div>
-          <img src="/static/images/net_dpi.png?v=20261130" alt="DPI 연동망 구성도" />
-        </div>
-        <div class="card-img">
-          <div class="img-label">기능 순서도</div>
-          <img src="/static/images/flow_dpi.png?v=20261130" alt="DPI 순서도" />
-        </div>
-      </div>
-      <div class="card-cta">DPI 열기 →</div>
-    </a>
-
-    <a class="card" href="/demo_compare">
-      <div class="card-left">
-        <div class="card-head">
-          <h2>Compare 기능</h2>
-          <div class="tag">Public AI 응답 수집 + 교차검증 요약</div>
-        </div>
-        <div class="card-desc">
-          선택한 Public AI들의 웹 응답을 수집·저장하고, 로컬 LLM이 공통점과 차이점을
-          비교해 종합 결론을 만들어 줍니다. 이력도 다시 열람할 수 있습니다.
-        </div>
-      </div>
-      <div class="card-images">
-        <div class="card-img">
-          <div class="img-label">연동망 구성도</div>
-          <img src="/static/images/net_compare.png?v=20261130" alt="Compare 연동망 구성도" />
-        </div>
-        <div class="card-img">
-          <div class="img-label">기능 순서도</div>
-          <img src="/static/images/flow_compare.png?v=20261130" alt="Compare 순서도" />
-        </div>
-      </div>
-      <div class="card-cta">Compare 열기 →</div>
-    </a>
-
-    <a class="card" href="/demo_travel">
-      <div class="card-left">
-        <div class="card-head">
-          <h2>MyTrip Agent</h2>
-          <div class="tag">개인 성향 반영 · 2회 질의 후 로컬 LLM 수렴</div>
-        </div>
-        <div class="card-desc">
-          개인 성향을 반영해 여러 Public AI에 1차 질의하고, 로컬 LLM이 답변을 종합해
-          2차 질문을 만들어 재질의합니다. 마지막에 Ollama가 교차검증해 최종 여행 안내를 제공합니다.
-        </div>
-      </div>
-      <div class="card-images">
-        <div class="card-img">
-          <div class="img-label">연동망 구성도</div>
-          <img src="/static/images/net_travel.png?v=20261130" alt="MyTrip Agent 연동망 구성도" />
-        </div>
-        <div class="card-img">
-          <div class="img-label">기능 순서도</div>
-          <img src="/static/images/flow_travel.png?v=20261130" alt="MyTrip Agent 순서도" />
-        </div>
-      </div>
-      <div class="card-cta">MyTrip Agent 열기 →</div>
-    </a>
+  <div class="warp" id="warp" aria-hidden="true">
+    <div class="w-inner">
+      <div class="w-icon"><div class="w-ring"></div><div class="w-svg"></div></div>
+      <div class="w-title"></div>
+      <div class="w-sub">LOADING</div>
+    </div>
   </div>
+
+  <script>
+    /* ---------- Icons ---------- */
+    const ICONS = {
+      core: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="10" width="22" height="44" rx="3"/><path d="M9 18h12M9 26h12M9 34h12M9 42h12" opacity=".6"/>
+        <rect x="36" y="20" width="24" height="24" rx="4"/><rect x="42" y="26" width="12" height="12" rx="2"/>
+        <path d="M42 20v-5M48 20v-5M54 20v-5M42 49v-5M48 49v-5M54 49v-5M30 32h4"/></svg>`,
+      myai: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="22" r="6"/><path d="M3 40c1-7 5-10 9-10s8 3 9 10"/>
+        <path d="M22 26h8"/><path d="M30 26l10-14M30 26h10M30 26l10 14" />
+        <circle cx="45" cy="10" r="4.5"/><circle cx="45" cy="26" r="4.5"/><circle cx="45" cy="42" r="4.5"/>
+        <path d="M50 10c8 4 8 28 0 32M50 26h6"/><path d="M45 52l5 6 9-11" stroke-width="2.8"/></svg>`,
+      dpi: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="10" width="22" height="28" rx="3"/><path d="M8 18h12M8 24h8M8 30h10" opacity=".6"/>
+        <path d="M29 24h8M33 20l4 4-4 4"/>
+        <rect x="39" y="6" width="22" height="36" rx="3"/><path d="M44 14h12M44 20h12M44 26h12M44 32h8"/>
+        <path d="M16 48l-6 10M16 48l3 3M10 58l-3-3" /><path d="M24 50l2-4 2 4 4 2-4 2-2 4-2-4-4-2z" fill="currentColor" stroke="none"/></svg>`,
+      compare: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="6" width="16" height="22" rx="3"/><rect x="24" y="6" width="16" height="22" rx="3"/><rect x="45" y="6" width="16" height="22" rx="3"/>
+        <path d="M7 13h8M7 18h6M28 13h8M28 18h6M49 13h8M49 18h6" opacity=".6"/>
+        <path d="M11 28v6l21 8M32 28v14M53 28v6l-21 8"/>
+        <circle cx="32" cy="51" r="9"/><path d="M27.5 51l3 3 6-6" stroke-width="2.8"/></svg>`,
+      travel: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 14l16-6 24 8 16-6v40l-16 6-24-8-16 6z" opacity=".55"/><path d="M20 8v40M44 16v40" opacity=".35"/>
+        <path d="M14 44c6-2 8-10 16-10s10-8 18-10" stroke-dasharray="3 4"/>
+        <path d="M48 8c-5 0-8 3.5-8 8 0 6 8 13 8 13s8-7 8-13c0-4.5-3-8-8-8z" fill="#0b1626"/><circle cx="48" cy="16" r="3"/>
+        <circle cx="14" cy="44" r="3.5" fill="currentColor"/></svg>`,
+    };
+
+    /* Center visual: server rack + sync(+) + GPU chip */
+    const CORE_VIS = `<svg viewBox="0 0 230 104">
+      <defs>
+        <linearGradient id="rack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4366"/><stop offset="1" stop-color="#0f1c31"/></linearGradient>
+        <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f4b"/><stop offset="1" stop-color="#1a1d24"/></linearGradient>
+        <radialGradient id="gcore"><stop offset="0" stop-color="#a78bfa" stop-opacity=".9"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+        <linearGradient id="plus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5d8f"/><stop offset="1" stop-color="#ff2e4d"/></linearGradient>
+      </defs>
+      <!-- server rack -->
+      <rect x="14" y="6" width="58" height="92" rx="7" fill="url(#rack)" stroke="#6ee7f9" stroke-opacity=".7" stroke-width="1.5"/>
+      ${[0,1,2,3,4].map(i => `
+        <rect x="21" y="${14 + i*16}" width="44" height="12" rx="2.5" fill="#0a1424" stroke="#6ee7f9" stroke-opacity=".25"/>
+        <circle class="led" cx="27" cy="${20 + i*16}" r="2.2" fill="${i % 2 ? '#6ee7b7' : '#6ee7f9'}" style="animation-delay:${i*0.27}s"/>
+        <path d="M34 ${20 + i*16}h24" stroke="#6ee7f9" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="3 2"/>`).join('')}
+      <!-- sync + plus -->
+      <g class="spin fast">
+        <path d="M95 52a20 20 0 0 1 34-14" fill="none" stroke="#9fb3c8" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M126 32l5 7-8 1z" fill="#9fb3c8"/>
+        <path d="M135 52a20 20 0 0 1-34 14" fill="none" stroke="#9fb3c8" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M104 72l-5-7 8-1z" fill="#9fb3c8"/>
+      </g>
+      <path d="M115 36v32M99 52h32" stroke="url(#plus)" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 6px #ff2e4d)"/>
+      <!-- GPU chip -->
+      ${[0,1,2,3,4].map(i => `<rect x="${163 + i*10}" y="14" width="5" height="9" rx="1" fill="#8a94a6"/><rect x="${163 + i*10}" y="81" width="5" height="9" rx="1" fill="#8a94a6"/>`).join('')}
+      ${[0,1,2,3,4].map(i => `<rect x="150" y="${29 + i*10}" width="9" height="5" rx="1" fill="#8a94a6"/><rect x="211" y="${29 + i*10}" width="9" height="5" rx="1" fill="#8a94a6"/>`).join('')}
+      <rect x="157" y="21" width="56" height="62" rx="8" fill="url(#chip)" stroke="#a78bfa" stroke-opacity=".8" stroke-width="1.5"/>
+      <circle class="gpu-glow" cx="185" cy="52" r="26" fill="url(#gcore)"/>
+      <text x="185" y="60" text-anchor="middle" font-family="Segoe UI, sans-serif" font-weight="900" font-size="21" fill="#fff">GPU</text>
+    </svg>`;
+
+    /* ---------- Feature data (angle = quadrant center, clockwise from +x) ---------- */
+    const FEATURES = [
+      {
+        key: 'myai', title: 'MyAI', color: '#6ee7f9', href: '/demo', angle: -135, pos: 'tl',
+        tag: '개인화 멀티 AI 비서',
+        summary: '내 성향 반영 프롬프트로\n멀티 AI 질의 · 교차검증',
+        brief: '로컬 LLM이 내 대화 이력과 선호도를 분석해 프롬프트를 자동 생성하고, 여러 Public AI에 병렬 질의한 뒤 교차검증·요약해 최종 답변을 제공합니다.',
+        desc: '로컬 LLM이 사용자의 대화 이력과 선호도(장기 메모리)를 분석해 나에게 맞는 프롬프트를 자동 생성하고, 여러 Public AI에 병렬로 질의한 뒤 응답을 교차검증·요약해 하나의 최종 답변으로 제공합니다.',
+        steps: ['사용자 질문 입력', '로컬 LLM이 메모리·선호도를 반영해 프롬프트 생성', 'Gemini · OpenAI · Groq · Mistral 등 병렬 질의', '응답 교차검증 및 핵심 요약', '최종 답변 제공 + 대화 메모리 갱신'],
+        points: ['사용자 성향 기반 자동 프롬프트 생성', '장기 메모리 추출·통합으로 점점 똑똑해짐', '여러 AI 응답의 공통점·차이점 검증', '개인정보는 로컬 서버 안에서 처리'],
+        net: 'net_myai.png', flow: 'flow_myai.png',
+      },
+      {
+        key: 'dpi', title: 'DPI', color: '#a78bfa', href: '/demo_dpi', angle: -45, pos: 'tr',
+        tag: '로컬 LLM 프롬프트 재작성',
+        summary: '원본 질문을 정교한\n프롬프트로 재작성',
+        brief: '원본 질문을 로컬 LLM이 의도·맥락이 분명한 고품질 프롬프트로 재작성해 Public AI에 전달하고, AI별 응답을 정리해 보여줍니다.',
+        desc: '사용자의 원본 질문을 로컬 LLM이 의도·맥락이 분명한 고품질 프롬프트로 재작성한 뒤 Public AI에 전달합니다. 같은 질문이라도 더 정확하고 풍부한 응답을 얻을 수 있으며, 전송된 프롬프트와 AI별 응답을 이력으로 확인할 수 있습니다.',
+        steps: ['원본 질문 입력', '로컬 LLM이 의도 분석 후 프롬프트 재작성', '재작성된 프롬프트를 Public AI에 전달', 'AI별 응답 수집 및 결과 정리', '이력에서 전송 프롬프트 · 응답 재열람'],
+        points: ['질문 품질을 자동으로 끌어올림', '원본 vs 재작성 프롬프트 비교', 'Provider별 응답을 한 화면에서 확인', '이력 클릭 시 상세 팝업 제공'],
+        net: 'net_dpi.png', flow: 'flow_dpi.png',
+      },
+      {
+        key: 'travel', title: 'MyTrip Agent', color: '#fbbf24', href: '/demo_travel', angle: 45, pos: 'br',
+        tag: '개인 성향 반영 여행 Agent',
+        summary: '2단계 질의로 수렴하는\n맞춤 여행 안내',
+        brief: '개인 성향을 반영해 Public AI에 1차 질의, 로컬 LLM이 종합해 2차 질문으로 재질의한 뒤 Ollama 교차검증으로 최종 여행 안내를 제공합니다.',
+        desc: '개인 성향을 반영해 여러 Public AI에 1차 질의하고, 로컬 LLM이 답변을 종합해 더 구체적인 2차 질문을 만들어 재질의합니다. 마지막으로 로컬 LLM(Ollama)이 교차검증해 나에게 맞는 최종 여행 안내를 제공합니다.',
+        steps: ['여행 조건 · 개인 성향 입력', 'STEP 1: 여러 Public AI에 1차 질의', '로컬 LLM이 1차 답변 종합 → 2차 질문 생성', 'STEP 2: Public AI 재질의', 'Ollama 교차검증 후 최종 여행 안내'],
+        points: ['Agent 방식의 다단계 자동 질의', '개인 성향 기반 일정 · 장소 추천', '여러 AI 의견을 하나로 수렴', '단계별 결과 이력 확인'],
+        net: 'net_travel.png', flow: 'flow_travel.png',
+      },
+      {
+        key: 'compare', title: 'Compare', color: '#6ee7b7', href: '/demo_compare', angle: 135, pos: 'bl',
+        tag: 'Public AI 응답 수집 · 교차검증',
+        summary: '여러 AI 답변 비교 후\n종합 결론 도출',
+        brief: '선택한 Public AI들의 응답을 수집·저장하고, 로컬 LLM이 공통점과 차이점을 비교해 종합 결론을 만들어 줍니다.',
+        desc: '선택한 Public AI들의 응답을 수집·저장하고, 로컬 LLM이 공통점과 차이점을 비교 분석해 신뢰도 높은 종합 결론을 만들어 줍니다. 비교 이력도 언제든 다시 열람할 수 있습니다.',
+        steps: ['질문 입력 및 비교할 AI 선택', '각 Public AI 응답 수집·저장', '로컬 LLM이 공통점 / 차이점 분석', '종합 결론 생성', '비교 이력 저장 및 재열람'],
+        points: ['AI별 답변 편차를 한눈에 파악', '로컬 LLM의 중립적 교차검증', '할루시네이션 위험 감소', '이력 기반 재검토 가능'],
+        net: 'net_compare.png', flow: 'flow_compare.png',
+      },
+    ];
+
+    const CORE = {
+      key: 'core', title: 'SKT 유휴서버 + GPU', color: '#6ee7f9',
+      tag: 'Local LLM & AI Agent 플랫폼 기반',
+      desc: 'SKT의 유휴 서버 자원에 GPU를 탑재하고, 엔텔스 삼환빌딩(AI DATA센터)에서 서버 유지보수와 함께 Local LLM(Ollama)과 AI Agent를 직접 개발·운영하여 MyAI 기능 전체를 구현합니다. 사용자 데이터와 개인화 메모리는 로컬 서버 안에서 처리하고, 필요한 경우에만 Public AI를 호출해 비용과 보안을 함께 잡습니다.',
+      steps: ['SKT 유휴서버 재활용 + GPU 탑재', 'Local LLM(Ollama) 추론 서버 구동', 'Agent: 프롬프트 생성 · 질의 오케스트레이션 · 교차검증', '사용자 메모리 / 이력 DB 로컬 저장', 'Public AI(Gemini · OpenAI · Groq · Mistral) 연동'],
+      points: ['유휴 인프라 활용으로 비용 절감', '개인정보가 외부로 나가지 않는 구조', 'Public AI 의존도를 줄이는 하이브리드 구성', '기능 추가가 쉬운 Agent 확장 구조'],
+    };
+
+    const IMG_V = '?v=20261130';
+    const NS = 'http://www.w3.org/2000/svg';
+    const C = 400, R_OUT = 384, R_IN = 170, R_CORE = 152, GAP = 3;
+    const rad = d => d * Math.PI / 180;
+    const pt = (r, d) => [C + r * Math.cos(rad(d)), C + r * Math.sin(rad(d))];
+    const canHover = window.matchMedia('(hover: hover)').matches;
+
+    function sector(a0, a1, ro = R_OUT, ri = R_IN) {
+      const [x0, y0] = pt(ro, a0), [x1, y1] = pt(ro, a1), [x2, y2] = pt(ri, a1), [x3, y3] = pt(ri, a0);
+      return `M${x0},${y0} A${ro},${ro} 0 0 1 ${x1},${y1} L${x2},${y2} A${ri},${ri} 0 0 0 ${x3},${y3}Z`;
+    }
+
+    /* ---------- Build ring ---------- */
+    const svg = document.getElementById('ring');
+    const ringBox = document.getElementById('ringBox');
+    const stage = document.getElementById('stage');
+
+    let defs = `
+      <radialGradient id="coreGrad" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#1d3a5f"/><stop offset="1" stop-color="#08111f"/></radialGradient>
+      <radialGradient id="halo"><stop offset=".55" stop-color="#6ee7f9" stop-opacity=".35"/><stop offset="1" stop-color="#6ee7f9" stop-opacity="0"/></radialGradient>
+      <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7f9"/><stop offset="1" stop-color="#9a7bff"/></linearGradient>`;
+    FEATURES.forEach(f => {
+      defs += `
+      <radialGradient id="g-${f.key}" gradientUnits="userSpaceOnUse" cx="400" cy="400" r="${R_OUT}">
+        <stop offset=".44" stop-color="${f.color}" stop-opacity=".05"/><stop offset=".8" stop-color="${f.color}" stop-opacity=".16"/><stop offset="1" stop-color="${f.color}" stop-opacity=".38"/>
+      </radialGradient>
+      <linearGradient id="sh-${f.key}" x1="0" y1="0" x2="1" y2="1" gradientTransform="translate(-1 -1)">
+        <stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".32"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+        <animateTransform attributeName="gradientTransform" type="translate" from="-1 -1" to="1 1" dur="1.1s" begin="indefinite" fill="freeze"/>
+      </linearGradient>
+      <clipPath id="cl-${f.key}"><path d="${sector(f.angle - 45 + GAP / 2, f.angle + 45 - GAP / 2)}"/></clipPath>`;
+    });
+
+    svg.innerHTML = `<defs>${defs}</defs>
+      <circle cx="400" cy="400" r="398" fill="none" stroke="rgba(148,163,184,.25)" stroke-dasharray="1 7"/>
+      <g class="spin"><circle cx="400" cy="400" r="${R_OUT + 8}" fill="none" stroke="url(#rimGrad)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="160 640 60 1550"/></g>
+      <g class="spin rev"><circle cx="400" cy="400" r="${R_OUT + 8}" fill="none" stroke="#9a7bff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" stroke-dasharray="90 1100"/></g>`;
+
+    const segEls = [], labelEls = [];
+    FEATURES.forEach((f, i) => {
+      const d = sector(f.angle - 45 + GAP / 2, f.angle + 45 - GAP / 2);
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'seg');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('role', 'link');
+      g.setAttribute('aria-label', `${f.title} 기능 열기`);
+      g.style.setProperty('--c', f.color);
+      g.innerHTML = `
+        <path d="${d}" fill="url(#g-${f.key})"/>
+        <path class="hi" d="${d}" fill="${f.color}"/>
+        <g clip-path="url(#cl-${f.key})"><circle class="wave" cx="400" cy="400" r="${R_IN}"/><circle class="wave w2" cx="400" cy="400" r="${R_IN}"/></g>
+        <path d="${d}" fill="url(#sh-${f.key})" pointer-events="none"/>
+        <path class="edge" d="${d}" fill="none" stroke="${f.color}" stroke-width="2"/>`;
+      svg.appendChild(g);
+      segEls.push(g);
+
+      const [lx, ly] = pt((R_OUT + R_IN) / 2 + 6, f.angle);
+      const lab = document.createElement('div');
+      lab.className = 'label';
+      lab.style.left = (lx / 8) + '%';
+      lab.style.top = (ly / 8) + '%';
+      lab.style.setProperty('--c', f.color);
+      lab.innerHTML = `<div class="icon">${ICONS[f.key]}</div><div class="t">${f.title}</div><div class="s">${f.summary.replace('\n', '<br>')}</div>`;
+      ringBox.appendChild(lab);
+      labelEls.push(lab);
+    });
+
+    // Core
+    const core = document.createElementNS(NS, 'g');
+    core.setAttribute('class', 'core');
+    core.setAttribute('tabindex', '0');
+    core.setAttribute('role', 'button');
+    core.setAttribute('aria-label', 'SKT 유휴서버 + GPU 플랫폼 상세 설명 열기');
+    core.innerHTML = `
+      <circle class="pulse" cx="400" cy="400" r="${R_CORE + 20}" fill="url(#halo)"/>
+      <circle cx="400" cy="400" r="${R_CORE}" fill="url(#coreGrad)" stroke="url(#rimGrad)" stroke-width="2.5"/>
+      <g class="spin rev"><circle cx="400" cy="400" r="${R_CORE - 10}" fill="none" stroke="#6ee7f9" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="2 8"/></g>
+      <g class="spin"><circle cx="400" cy="400" r="${R_CORE + 9}" fill="none" stroke="#6ee7f9" stroke-width="3" stroke-linecap="round" stroke-dasharray="40 210 12 215"/></g>`;
+    svg.appendChild(core);
+
+    const coreLab = document.createElement('div');
+    coreLab.className = 'core-label';
+    coreLab.innerHTML = `<div class="chip">LOCAL AI CORE</div><div class="vis">${CORE_VIS}</div>
+      <div class="t1">SKT 유휴서버 + GPU</div><div class="t2">Local LLM &amp; AI Agent</div>`;
+    ringBox.appendChild(coreLab);
+
+    /* ---------- Rollover cards ---------- */
+    const cards = FEATURES.map((f, i) => {
+      const c = document.createElement('div');
+      c.className = `pcard ${f.pos[1] === 'l' ? 'dock-r' : 'dock-l'}`;
+      c.style.setProperty('--c', f.color);
+      c.innerHTML = `
+        <div class="pc-head"><div class="icon">${ICONS[f.key]}</div>
+          <div><h3>${f.title}</h3><div class="tag">${f.tag}</div></div>
+          <button class="pc-x" aria-label="닫기">✕</button></div>
+        <p class="pc-desc">${f.brief}</p>
+        <figure class="pc-fig"><figcaption>연동 구조 · Block Diagram</figcaption>
+          <img src="/static/images/${f.net}${IMG_V}" alt="${f.title} 연동 구조" loading="lazy"></figure>
+        <div class="pc-actions"><button type="button" class="pc-more">상세 설명</button><a href="${f.href}" class="pc-go">기능 열기 →</a></div>`;
+      c.addEventListener('mouseenter', () => clearTimeout(hideT));
+      c.addEventListener('mouseleave', () => scheduleHide());
+      c.querySelector('.pc-more').addEventListener('click', () => { hide(); openModal(f); });
+      c.querySelector('.pc-x').addEventListener('click', hide);
+      c.querySelector('.pc-go').addEventListener('click', e => { e.preventDefault(); const r = e.currentTarget.getBoundingClientRect(); launch(f, r.left + r.width / 2, r.top + r.height / 2); });
+      stage.appendChild(c);
+      return c;
+    });
+
+    let active = -1, hideT = null, showT = null, pendingI = -1;
+    const SHOW_DELAY = 1000;   // roll over → popup after 1s
+    const HIDE_DELAY = 500;    // roll out  → popup closes after 0.5s
+
+    function scheduleShow(i) {
+      cancelShow();
+      pendingI = i;
+      segEls[i].classList.add('pending');
+      showT = setTimeout(() => { segEls[i].classList.remove('pending'); pendingI = -1; show(i); }, SHOW_DELAY);
+    }
+    function cancelShow() {
+      clearTimeout(showT);
+      if (pendingI >= 0) segEls[pendingI].classList.remove('pending');
+      pendingI = -1;
+    }
+
+    function show(i) {
+      clearTimeout(hideT);
+      if (active === i) return;
+      if (active >= 0) setOff(active);
+      active = i;
+      const f = FEATURES[i];
+      const [dx, dy] = [Math.cos(rad(f.angle)) * 30, Math.sin(rad(f.angle)) * 30];
+      segEls[i].classList.add('on');
+      segEls[i].style.transform = `translate(${dx}px, ${dy}px) scale(1.06)`;
+      labelEls[i].classList.add('on');
+      labelEls[i].style.transform = `translate(calc(-50% + ${dx * 1.8 / 8}cqw), calc(-50% + ${dy * 1.8 / 8}cqw)) scale(1.3)`;
+      ringBox.classList.add('has-on');
+      cards[i].classList.add('show');
+      document.querySelector(`#sh-${f.key} animateTransform`).beginElement();
+    }
+    function setOff(i) {
+      segEls[i].classList.remove('on'); segEls[i].style.transform = '';
+      labelEls[i].classList.remove('on'); labelEls[i].style.transform = '';
+      cards[i].classList.remove('show');
+    }
+    function hide() {
+      clearTimeout(hideT);
+      if (active < 0) return;
+      setOff(active); active = -1;
+      ringBox.classList.remove('has-on');
+    }
+    function scheduleHide() { clearTimeout(hideT); hideT = setTimeout(hide, HIDE_DELAY); }
+
+    segEls.forEach((g, i) => {
+      const f = FEATURES[i];
+      if (canHover) {
+        g.addEventListener('mouseenter', () => { if (active === i) clearTimeout(hideT); else scheduleShow(i); });
+        g.addEventListener('mouseleave', () => { if (pendingI === i) cancelShow(); scheduleHide(); });
+      }
+      g.addEventListener('focus', () => show(i));
+      g.addEventListener('click', e => {
+        if (!canHover && active !== i) { show(i); return; } // touch: first tap previews
+        launch(f, e.clientX, e.clientY);
+      });
+      g.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const r = labelEls[i].getBoundingClientRect();
+          launch(f, r.left + r.width / 2, r.top + r.height / 2);
+        }
+      });
+    });
+    document.addEventListener('click', e => {
+      if (!canHover && active >= 0 && !e.target.closest('.seg, .pcard')) hide();
+    });
+
+    core.addEventListener('click', () => { hide(); openModal(CORE); });
+    core.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(CORE); } });
+
+    /* ---------- Click transition ---------- */
+    const warp = document.getElementById('warp');
+    function launch(f, x, y) {
+      warp.style.setProperty('--c', f.color);
+      warp.style.setProperty('--x', x + 'px');
+      warp.style.setProperty('--y', y + 'px');
+      warp.querySelector('.w-svg').innerHTML = ICONS[f.key];
+      warp.querySelector('.w-title').textContent = f.title;
+      warp.classList.add('go');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(() => { location.href = f.href; }, reduce ? 0 : 850);
+    }
+    window.addEventListener('pageshow', e => { if (e.persisted) { warp.classList.remove('go'); hide(); } });
+
+    /* ---------- Detail modal ---------- */
+    const bg = document.getElementById('modalBg');
+    const modal = document.getElementById('modal');
+    let lastFocus = null;
+
+    function openModal(f) {
+      lastFocus = document.activeElement;
+      modal.classList.remove('wide');
+      modal.style.setProperty('--c', f.color);
+      const imgs = f.net ? `
+        <div class="m-imgs">
+          <figure><figcaption>연동망 구성도 (Block Diagram)</figcaption><img src="/static/images/${f.net}${IMG_V}" alt="${f.title} 연동망 구성도"></figure>
+          <figure><figcaption>기능 순서도 (Call Flow)</figcaption><img src="/static/images/${f.flow}${IMG_V}" alt="${f.title} 기능 순서도"></figure>
+        </div>` : '';
+      const go = f.href ? `<a class="btn go" href="${f.href}">${f.title} 기능 열기 →</a>` : '';
+      modal.innerHTML = `
+        <div class="m-head">
+          <div class="icon">${ICONS[f.key]}</div>
+          <div><h2 id="mTitle">${f.title}</h2><div class="tag">${f.tag}</div></div>
+          <button class="m-close" aria-label="닫기">✕</button>
+        </div>
+        <p class="m-desc">${f.desc}</p>
+        <div class="m-cols">
+          <div class="m-box"><h3>동작 흐름</h3><ol>${f.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>
+          <div class="m-box"><h3>핵심 포인트</h3><ul>${f.points.map(s => `<li>${s}</li>`).join('')}</ul></div>
+        </div>
+        ${imgs}
+        <div class="m-actions"><button class="btn close">닫기</button>${go}</div>`;
+      modal.querySelectorAll('.m-close, .btn.close').forEach(b => b.addEventListener('click', closeModal));
+      const goBtn = modal.querySelector('.btn.go');
+      if (goBtn) goBtn.addEventListener('click', e => {
+        e.preventDefault(); const r = goBtn.getBoundingClientRect(); closeModal(); launch(f, r.left + r.width / 2, r.top + r.height / 2);
+      });
+      bg.classList.add('open');
+      bg.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      (goBtn || modal.querySelector('.m-close')).focus();
+    }
+    function closeModal() {
+      bg.classList.remove('open');
+      bg.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    bg.addEventListener('click', e => { if (e.target === bg) closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if (bg.classList.contains('open')) closeModal(); else hide();
+    });
+
+    /* ---------- AI Agent RoadMap (엔텔스 삼환빌딩 click) ---------- */
+    const TOP5 = [
+      {
+        title: '사내 생성형 AI 보안 Gateway', color: '#a78bfa', base: 'DPI 확장 · 가장 빠른 사업화',
+        one: '임직원이 ChatGPT·Gemini 등 외부 AI를 업무에 쓸 때, 프롬프트 속 개인정보·고객정보·기밀(소스코드, 망 구성 등)을 Local LLM이 먼저 탐지·마스킹·재작성한 뒤 전달하고 사용 이력을 감사 로그로 남깁니다.',
+        feats: ['개인정보·기밀 탐지 및 마스킹 / 일반화 재작성', '부서·직급별 사용 정책 적용, 위험 요청 차단', '사용 이력 감사(Audit) 로그 · 통계 리포트'],
+        why: '민감정보는 외부로 나가기 “전에” 걸러야 하므로 필터 자체가 반드시 사내 서버에 있어야 함',
+        effect: '외부 AI 활용은 허용하면서 정보 유출 사고 예방, 보안·컴플라이언스 감사 대응',
+        tags: ['보안', '컴플라이언스', '전사 공통'],
+      },
+      {
+        title: '고객센터 상담 Copilot', color: '#6ee7f9', base: 'MyAI 확장',
+        one: '상담 통화(STT)를 실시간 요약하고 고객 의도를 분류해, 요금제·약관·프로모션 문서를 근거로 응대 답변을 추천하고 상담 후처리(요약·분류 입력)를 자동화합니다.',
+        feats: ['실시간 대화 요약 · 의도/감정 분류', '약관·요금제·FAQ 근거 답변 추천 (RAG)', '상담 이력 자동 요약 · 코드 분류 (후처리 자동화)'],
+        why: '통화 내용·가입자 정보는 개인정보·신용정보로, 외부 LLM 전송 시 개인정보보호법·정보통신망법 리스크',
+        effect: '상담·후처리 시간 단축, 신입 상담사 숙련 기간 단축, 응대 품질 균일화',
+        tags: ['고객 상담', 'RAG', 'STT 연계'],
+      },
+      {
+        title: '네트워크 장애 분석 · 복구 Agent', color: '#f87171', base: 'Compare · MyTrip Agent 확장',
+        one: '기지국·코어망·전송망 알람과 로그를 Local LLM이 묶어 근본 원인(RCA)을 추정하고, 과거 장애 이력·운용 매뉴얼을 근거로 조치 가이드와 장애 보고서를 자동 작성합니다.',
+        feats: ['알람 폭주 시 연관 알람 그룹핑 · 우선순위화', '근본 원인 추정 + 유사 과거 장애 검색', '조치 Runbook 추천, 장애 티켓·보고서 자동 작성'],
+        why: '망 구성·장비 설정·장애 로그는 외부 반출이 불가한 기간통신망 핵심 정보',
+        effect: '장애 복구 시간(MTTR) 단축, 야간·주말 운용 부담 감소, 숙련자 노하우의 시스템화',
+        tags: ['망 운용(NOC)', 'AIOps', 'RCA'],
+      },
+      {
+        title: '스미싱 · 스팸 · 보이스피싱 탐지 Agent', color: '#fbbf24', base: 'DPI(문맥 분석) 응용',
+        one: '문자 메시지·URL·고객 신고 데이터를 Local LLM이 문맥 단위로 분석해 변형된 신종 스미싱·피싱 패턴을 탐지하고, 차단 정책 후보와 고객 안내 문구를 자동 생성합니다.',
+        feats: ['문맥 기반 스미싱/스팸 분류 (변형 문구 대응)', '신고 데이터 군집화로 신종 수법 조기 탐지', '차단 룰 후보 · 고객 주의 안내문 자동 생성'],
+        why: '메시지 원문은 통신비밀로 외부 처리 불가, 대량 트래픽은 자체 GPU 추론이 비용 효율적',
+        effect: '고객 금융 피해 예방, 통신사 ESG·사회적 책임 강화, 키워드 룰 대비 탐지 정확도 향상',
+        tags: ['통신 보안', '고객 보호', 'ESG'],
+      },
+      {
+        title: '맞춤 요금제 추천 · 해지방어 Agent', color: '#6ee7b7', base: 'MyAI · MyTrip(성향 분석) 확장',
+        one: '데이터 사용량·요금·상담 이력을 Local LLM이 분석해 해지 징후를 조기에 설명하고, 고객별 맞춤 요금제·결합·혜택 제안과 리텐션 상담 스크립트를 생성합니다.',
+        feats: ['사용 패턴·상담 이력 기반 해지 위험 신호 설명', '고객 성향 맞춤 요금제·결합·혜택 추천', '상담사·마케팅용 개인화 제안 문구 생성'],
+        why: '가입자 이용·과금 데이터는 핵심 영업 자산이자 개인정보로 사내 분석이 필수',
+        effect: '해지율(Churn) 감소 · ARPU 개선, 고객 만족도 향상, 캠페인 개인화',
+        tags: ['영업 · 마케팅', '고객 유지', '개인화'],
+      },
+    ];
+
+    const PHASES = [
+      { t: 'PHASE 0 · 완료', h: '기반 PoC 구축', c: '#6ee7b7', items: ['SKT 유휴서버 + GPU Local LLM 환경', 'MyAI · DPI · Compare · MyTrip Agent'] },
+      { t: 'PHASE 1 · 단기', h: '빠른 사업화 PoC', c: '#a78bfa', items: ['① 생성형 AI 보안 Gateway', '② 상담 Copilot (요약 · 답변 추천)'] },
+      { t: 'PHASE 2 · 중기', h: '핵심 업무 확산', c: '#6ee7f9', items: ['③ 네트워크 장애 분석 Agent', '매뉴얼·약관 RAG 지식베이스 구축'] },
+      { t: 'PHASE 3 · 장기', h: '고도화 · 통합', c: '#fbbf24', items: ['④ 스미싱 탐지 · ⑤ 해지방어 Agent', '멀티 Agent 통합 플랫폼'] },
+    ];
+
+    function openRoadmap() {
+      hide();
+      lastFocus = document.activeElement;
+      modal.classList.add('wide');
+      modal.style.setProperty('--c', '#6ee7f9');
+      const done = FEATURES.map(f => `
+        <div class="done" style="--k:${f.color}"><div class="icon">${ICONS[f.key]}</div>
+          <div><b>${f.title}</b><span>${f.tag}</span></div><em class="ok">완료</em></div>`).join('');
+      const ideas = TOP5.map((x, i) => `
+        <article class="idea" style="--k:${x.color}; animation-delay:${0.08 * i}s">
+          <div class="rank">${i + 1}</div>
+          <div>
+            <h4>${x.title}</h4>
+            <p class="one">${x.one}</p>
+            <div class="grid3">
+              <div class="cell"><b>주요 기능</b><ul>${x.feats.map(s => `<li>${s}</li>`).join('')}</ul></div>
+              <div class="cell"><b>왜 Local LLM인가</b><p>${x.why}</p></div>
+              <div class="cell"><b>기대 효과</b><p>${x.effect}</p></div>
+            </div>
+            <div class="tags"><span style="color:${x.color};border-color:${x.color}">기반: ${x.base}</span>${x.tags.map(t => `<span>${t}</span>`).join('')}</div>
+          </div>
+        </article>`).join('');
+      const phases = PHASES.map(p => `
+        <div class="phase" style="--k:${p.c}"><div class="p-t">${p.t}</div><h5>${p.h}</h5>
+          <ul>${p.items.map(s => `<li>${s}</li>`).join('')}</ul></div>`).join('');
+      modal.innerHTML = `
+        <div class="m-head">
+          <div class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="M8 44V10l16-6v40M24 44V16l16 5v23M4 44h40"/><path d="M13 14h5M13 20h5M13 26h5M13 32h5M29 24h5M29 30h5M29 36h5" stroke-linecap="round"/></svg></div>
+          <div><h2 id="mTitle">엔텔스 AI Agent RoadMap</h2>
+            <div class="tag">SKT 유휴서버 + GPU 기반 Local LLM · AI Agent 개발 계획</div></div>
+          <button class="m-close" aria-label="닫기">✕</button>
+        </div>
+        <p class="m-desc">엔텔스는 삼환빌딩 AI DATA센터에서 SKT 유휴서버 유지보수와 함께 Local LLM 기반 AI Agent를 개발합니다.
+          아래는 이미 구현한 기능과, <b>대형 통신사가 데이터를 외부로 내보낼 수 없어 Local LLM으로만 풀 수 있는 업무</b>를 기준으로 선정한 다음 개발 후보 TOP 5입니다.</p>
+
+        <section class="rm-sec"><h3><span class="no">STEP 1</span>개발 완료 항목 <small>PoC 구현 · 시연 가능</small></h3>
+          <div class="done-row">${done}</div></section>
+
+        <section class="rm-sec"><h3><span class="no">STEP 2</span>통신사용 Local LLM Agent TOP 5 <small>선정 기준: 통신사 필요성 × 데이터 외부 반출 제약 × 기존 PoC 연계성</small></h3>
+          <div class="top5">${ideas}</div></section>
+
+        <section class="rm-sec"><h3><span class="no">STEP 3</span>단계별 RoadMap</h3>
+          <div class="phases">${phases}</div></section>
+
+        <p class="rm-note">※ TOP 5는 대형 통신사의 업무 특성(보안·고객 상담·망 운용·통신 보안·영업)과 개인정보·통신비밀 등 데이터 외부 반출 제약을 기준으로 정리한 검토안이며,
+          기대 효과의 정량 수치는 PoC를 통해 검증이 필요합니다.</p>
+        <div class="m-actions"><button class="btn close">닫기</button></div>`;
+      modal.querySelectorAll('.m-close, .btn.close').forEach(b => b.addEventListener('click', closeModal));
+      bg.classList.add('open');
+      bg.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      modal.scrollTop = 0;
+      modal.querySelector('.m-close').focus();
+    }
+    /* ---------- 엔텔스 투자 및 수익표 (RoadMap) ---------- */
+    // 금액(amount)은 사업안 확정 후 입력. 항목은 이 배열에 추가/수정하면 패널과 표에 함께 반영됩니다.
+    const REVENUE = [
+      {
+        name: '연간 유지보수 안정수익', sub: 'Stable · Recurring', kind: '안정 · 반복 수익', k: '#6ee7b7',
+        detail: 'SKT 유휴서버 · GPU 서버실 운영과 보안 관제, Local LLM · AI Agent 운영 및 장애 대응, 모델 · 보안 업데이트',
+        model: '연간 유지보수 계약 (월 · 연 정액)', phase: 'Phase 0 ~ 상시', amount: '',
+      },
+      {
+        name: 'AI Agent 기능 개발 수익', sub: 'New Agent Development', kind: '프로젝트 수익', k: '#a78bfa',
+        detail: 'TOP 5 Agent(생성형 AI 보안 Gateway, 상담 Copilot, 네트워크 장애 분석 등) PoC → 상용화 개발',
+        model: '과제별 개발 용역 + 사용량 / 라이선스', phase: 'Phase 1 ~ 3', amount: '',
+      },
+      {
+        name: 'AI 연동 신규 기능 및 Legacy 연동 개발', sub: 'AI × Legacy Integration', kind: '프로젝트 + 반복', k: '#6ee7f9',
+        detail: '기존 Legacy 시스템(고객센터 · 망 관리 · 업무 시스템 등)과 AI Agent 연동, API · 데이터 파이프라인 구축 및 연동 신규 기능 개발',
+        model: '연동 개발 용역 + 연동 유지보수', phase: 'Phase 1 ~', amount: '',
+      },
+      {
+        name: '학습 Data 구축 · LLM 튜닝 지원', sub: '추가 검토 항목', kind: '프로젝트 수익', k: '#fbbf24',
+        detail: 'SKT 학습 Data 투자와 연계한 데이터 정제 · 라벨링, 업무 특화 Local LLM 튜닝 및 성능 검증',
+        model: '데이터 구축 · 튜닝 용역', phase: 'Phase 2 ~', amount: '',
+      },
+    ];
+    const INVEST = [
+      { who: 'SKT 투자', k: '#a78bfa', items: ['유휴서버 활용', 'GPU 투자', '인프라 투자', '학습 Data 투자'] },
+      { who: '엔텔스 투자', k: '#6ee7f9', items: ['서버실 확장 및 보안 안정성', '연 서버 및 AI Agent 유지 보수', '신규 Agent 기능 개발'] },
+    ];
+
+    document.getElementById('revList').innerHTML = REVENUE.slice(0, 3).map(r => `<li>${r.name}</li>`).join('');
+
+    function openRevenue() {
+      hide(); cancelShow();
+      lastFocus = document.activeElement;
+      modal.classList.add('wide');
+      modal.style.setProperty('--c', '#fbbf24');
+      const amt = v => v ? v : '입력 예정';
+      modal.innerHTML = `
+        <div class="m-head">
+          <div class="icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 42h36"/><rect x="9" y="28" width="7" height="14" rx="1.5"/><rect x="21" y="20" width="7" height="22" rx="1.5"/><rect x="33" y="12" width="7" height="30" rx="1.5"/>
+            <path d="M8 20l12-9 9 5 12-10"/><path d="M35 6h6v6"/></svg></div>
+          <div><h2 id="mTitle">엔텔스 투자 및 수익표 (RoadMap)</h2>
+            <div class="tag">SKT 협력 기반 삼환빌딩 AI DATA센터 · 투자 대비 수익 창출 구조</div></div>
+          <button class="m-close" aria-label="닫기">✕</button>
+        </div>
+
+        <section class="rm-sec"><h3><span class="no">STEP 1</span>투자 구조</h3>
+          <div class="inv-row">${INVEST.map(v => `
+            <div class="inv" style="--k:${v.k}"><h4>${v.who}</h4><ul>${v.items.map(s => `<li>${s}</li>`).join('')}</ul></div>`).join('')}
+          </div></section>
+
+        <section class="rm-sec"><h3><span class="no">STEP 2</span>수익 창출 항목 <small>항목별 수익 모델 · 시기 · 예상 금액</small></h3>
+          <div class="rv-wrap"><table class="rv-table">
+            <thead><tr><th>No</th><th>수익 항목</th><th>주요 내용</th><th>수익 모델</th><th>수익 성격</th><th>시기</th><th style="text-align:right">예상 금액</th></tr></thead>
+            <tbody>${REVENUE.map((r, i) => `
+              <tr style="animation-delay:${0.07 * i}s">
+                <td class="no">${i + 1}</td>
+                <td class="name">${r.name}<small>${r.sub}</small></td>
+                <td>${r.detail}</td>
+                <td>${r.model}</td>
+                <td class="kind" style="--k:${r.k}"><span>${r.kind}</span></td>
+                <td style="white-space:nowrap">${r.phase}</td>
+                <td class="amt">${amt(r.amount)}</td>
+              </tr>`).join('')}
+            </tbody>
+            <tfoot><tr><td></td><td colspan="5">합계</td><td class="amt">입력 예정</td></tr></tfoot>
+          </table></div></section>
+
+        <p class="rm-note">※ 예상 금액은 사업안 확정 후 입력 예정이며, 수익 항목은 추가 · 수정할 수 있습니다. ‘학습 Data 구축 · LLM 튜닝 지원’은 SKT 학습 Data 투자와 연계한 추가 검토 항목입니다.</p>
+        <div class="m-actions"><button class="btn close">닫기</button></div>`;
+      modal.querySelectorAll('.m-close, .btn.close').forEach(b => b.addEventListener('click', closeModal));
+      bg.classList.add('open');
+      bg.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      modal.scrollTop = 0;
+      modal.querySelector('.m-close').focus();
+    }
+    const revPanel = document.getElementById('revPanel');
+    revPanel.addEventListener('click', openRevenue);
+    revPanel.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRevenue(); } });
+
+    const bldHead = document.getElementById('bldHead');
+    bldHead.addEventListener('click', openRoadmap);
+    bldHead.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRoadmap(); } });
+
+    /* ---------- Background network particles ---------- */
+    (function () {
+      const cv = document.getElementById('net'), ctx = cv.getContext('2d');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let W, H, pts;
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = innerWidth; H = innerHeight;
+        cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.round(Math.min(70, W * H / 22000));
+        pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 }));
+      }
+      function tick() {
+        ctx.clearRect(0, 0, W, H);
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1;
+          if (p.y < 0 || p.y > H) p.vy *= -1;
+        }
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i];
+          ctx.fillStyle = 'rgba(110,231,249,.55)';
+          ctx.beginPath(); ctx.arc(a.x, a.y, 1.4, 0, 6.28); ctx.fill();
+          for (let j = i + 1; j < pts.length; j++) {
+            const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+            if (d2 < 15000) {
+              ctx.strokeStyle = `rgba(110,231,249,${0.14 * (1 - d2 / 15000)})`;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      resize(); addEventListener('resize', resize); tick();
+    })();
+  </script>
 </body>
 
 </html>
