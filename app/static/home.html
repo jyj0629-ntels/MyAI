@@ -91,12 +91,17 @@
     .card-desc { margin: 12px 0 6px; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
 
     /* Two images side by side (연동망 왼쪽, 순서도 오른쪽) */
-    .card-images { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 16px; }
-    .card-img { display: flex; flex-direction: column; }
+    /* 열 비율 1 : 1.45 = Block Diagram(1172x816)과 Call Flow(1800x864)의 가로세로비 차이를 맞춰 두 이미지 높이를 같게 함 */
+    .card-images { display: grid; grid-template-columns: 1fr 1.45fr; gap: 12px; padding: 12px 16px; align-items: start; }
+    .card-img { display: flex; flex-direction: column; min-width: 0; }
     .card-img .img-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; text-align: center; }
     .card-img img {
       width: 100%; height: auto; display: block;
       border-radius: 12px; border: 1px solid var(--border);
+      background: #ffffff; /* PPT 기반 흰 배경 다이어그램 */
+    }
+    @media (max-width: 760px) {
+      .card-images { grid-template-columns: 1fr; }
     }
 
     .card-cta {
@@ -146,11 +151,11 @@
       <div class="card-images">
         <div class="card-img">
           <div class="img-label">연동망 구성도</div>
-          <img src="/static/images/net_myai.png" alt="MyAI 연동망 구성도" />
+          <img src="/static/images/net_myai.png?v=20261130" alt="MyAI 연동망 구성도" />
         </div>
         <div class="card-img">
           <div class="img-label">기능 순서도</div>
-          <img src="/static/images/flow_myai.png" alt="MyAI 순서도" />
+          <img src="/static/images/flow_myai.png?v=20261130" alt="MyAI 순서도" />
         </div>
       </div>
       <div class="card-cta">MyAI 열기 →</div>
@@ -170,11 +175,11 @@
       <div class="card-images">
         <div class="card-img">
           <div class="img-label">연동망 구성도</div>
-          <img src="/static/images/net_dpi.png" alt="DPI 연동망 구성도" />
+          <img src="/static/images/net_dpi.png?v=20261130" alt="DPI 연동망 구성도" />
         </div>
         <div class="card-img">
           <div class="img-label">기능 순서도</div>
-          <img src="/static/images/flow_dpi.png" alt="DPI 순서도" />
+          <img src="/static/images/flow_dpi.png?v=20261130" alt="DPI 순서도" />
         </div>
       </div>
       <div class="card-cta">DPI 열기 →</div>
@@ -194,11 +199,11 @@
       <div class="card-images">
         <div class="card-img">
           <div class="img-label">연동망 구성도</div>
-          <img src="/static/images/net_compare.png" alt="Compare 연동망 구성도" />
+          <img src="/static/images/net_compare.png?v=20261130" alt="Compare 연동망 구성도" />
         </div>
         <div class="card-img">
           <div class="img-label">기능 순서도</div>
-          <img src="/static/images/flow_compare.png" alt="Compare 순서도" />
+          <img src="/static/images/flow_compare.png?v=20261130" alt="Compare 순서도" />
         </div>
       </div>
       <div class="card-cta">Compare 열기 →</div>
@@ -218,11 +223,11 @@
       <div class="card-images">
         <div class="card-img">
           <div class="img-label">연동망 구성도</div>
-          <img src="/static/images/net_travel.png" alt="MyTrip Agent 연동망 구성도" />
+          <img src="/static/images/net_travel.png?v=20261130" alt="MyTrip Agent 연동망 구성도" />
         </div>
         <div class="card-img">
           <div class="img-label">기능 순서도</div>
-          <img src="/static/images/flow_travel.png" alt="MyTrip Agent 순서도" />
+          <img src="/static/images/flow_travel.png?v=20261130" alt="MyTrip Agent 순서도" />
         </div>
       </div>
       <div class="card-cta">MyTrip Agent 열기 →</div>
