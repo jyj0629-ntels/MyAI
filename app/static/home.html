@@ -113,6 +113,9 @@
     .bld-sub { font-size: 0.62em; letter-spacing: 0.02em; margin-left: 4px; }
     .bld-head h2 {
       margin: 0; font-size: clamp(1.35rem, 2.4vw, 2rem); letter-spacing: 0.06em; font-weight: 800;
+    }
+    /* 그라데이션 글자는 제목 텍스트(.ttl)에만 적용 — pill까지 포함되면 hover 시 pill 글자가 위에 잔상으로 보임 */
+    .bld-head h2 .ttl {
       background: linear-gradient(120deg, #fff, #bfefff 60%, var(--primary));
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
@@ -167,6 +170,7 @@
     .label .icon { width: 10cqw; height: 10cqw; color: var(--c); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c) 60%, transparent)); transition: transform .45s; }
     .label .icon svg { width: 100%; height: 100%; display: block; }
     .label .t { font-weight: 800; font-size: max(14px, 3.3cqw); line-height: 1.1; letter-spacing: 0.01em; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+    .label .sub { font-weight: 700; font-size: max(10px, 1.7cqw); color: var(--c); margin-top: -0.4cqw; }
     .label .s { color: #c4d6e8; font-size: max(10px, 1.6cqw); line-height: 1.35; opacity: .85; }
     .label.on .icon { color: #fff; filter: drop-shadow(0 0 14px var(--c)) drop-shadow(0 0 4px var(--c)); transform: translateY(-0.8cqw) scale(1.2); animation: bob 1.4s ease-in-out .45s infinite; }
     @keyframes bob { 50% { transform: translateY(-1.8cqw) scale(1.2); } }
@@ -217,6 +221,7 @@
       background: linear-gradient(90deg, transparent, var(--c), transparent);
     }
     /* card docks on the half opposite the hovered segment, so the popped segment stays visible */
+    .pc-tbd { border: 1px dashed color-mix(in srgb, var(--c) 45%, transparent); border-radius: 14px; padding: 26px 16px; text-align: center; color: var(--muted); font-size: .9rem; }
     .pcard.dock-l { left: 0; top: 50%; transform: translate(-60px, -50%) scale(.92); }
     .pcard.dock-r { right: 0; top: 50%; transform: translate(60px, -50%) scale(.92); }
     .pcard.show { opacity: 1; filter: none; transform: translate(0, -50%); pointer-events: auto; }
@@ -257,6 +262,8 @@
     }
     .rev h3 {
       margin: 0; font-size: clamp(1.1rem, 1.8vw, 1.5rem); font-weight: 800; letter-spacing: .03em;
+    }
+    .rev h3 .ttl {
       background: linear-gradient(120deg, #fff, #fde68a 70%, #fbbf24);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
@@ -435,7 +442,8 @@
     .rm-sec > h3 { margin: 0 0 12px; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
     .rm-sec > h3 .no { font-size: .72rem; font-weight: 800; letter-spacing: .08em; color: #04121d; background: var(--c); padding: 3px 9px; border-radius: 999px; }
     .rm-sec > h3 small { color: var(--muted); font-weight: 400; font-size: .85rem; }
-    .done-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .done-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .done .ok.wip { background: #f472b6; }
     .done {
       display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px;
       background: color-mix(in srgb, var(--k) 10%, transparent); border: 1px solid color-mix(in srgb, var(--k) 40%, transparent);
@@ -444,7 +452,7 @@
     .done .icon svg { width: 100%; height: 100%; display: block; }
     .done b { display: block; font-size: .95rem; }
     .done span { font-size: .78rem; color: var(--muted); }
-    .done .ok { margin-left: auto; font-size: .7rem; font-weight: 800; color: #04121d; background: #6ee7b7; padding: 2px 7px; border-radius: 6px; }
+    .done .ok { display: inline-block; margin-bottom: 4px; font-style: normal; white-space: nowrap; font-size: .7rem; font-weight: 800; color: #04121d; background: #6ee7b7; padding: 2px 7px; border-radius: 6px; }
     .top5 { display: grid; gap: 12px; }
     .idea {
       display: grid; grid-template-columns: 54px 1fr; gap: 14px; padding: 16px 18px; border-radius: 16px;
@@ -520,6 +528,7 @@
         <a href="/demo_dpi">DPI</a>
         <a href="/demo_compare">Compare</a>
         <a href="/demo_travel">MyTrip Agent</a>
+        <a href="/demo_plan">신규요금제 제안</a>
       </nav>
     </div>
   </div>
@@ -564,7 +573,7 @@
             <path d="M13 14h5M13 20h5M13 26h5M13 32h5M29 24h5M29 30h5M29 36h5" stroke-linecap="round"/>
           </svg>
           <div>
-            <h2>엔텔스 삼환빌딩<span class="bld-sub">(AI DATA센터 구축)</span> <span class="rm-pill">RoadMap ›</span></h2>
+            <h2><span class="ttl">엔텔스 삼환빌딩<span class="bld-sub">(AI DATA센터 구축)</span></span> <span class="rm-pill">RoadMap ›</span></h2>
             <ol class="bld-svc">
               <li>서버실 확장 및 보안 안정성, 연 서버 및 AI Agent 유지 보수 투자</li>
               <li>신규 Agent 기능 개발 투자</li>
@@ -574,7 +583,7 @@
 
         <aside class="rev" id="revPanel" tabindex="0" role="button" aria-label="엔텔스 투자 및 수익표 열기">
           <div>
-            <h3><span class="rm-pill">수익표 ›</span> 엔텔스 투자 및 수익표<span class="bld-sub">(RoadMap)</span></h3>
+            <h3><span class="rm-pill">수익표 ›</span> <span class="ttl">엔텔스 투자 및 수익표<span class="bld-sub">(RoadMap)</span></span></h3>
             <ul class="rev-list" id="revList"></ul>
           </div>
           <svg class="rev-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -633,6 +642,12 @@
         <path d="M14 44c6-2 8-10 16-10s10-8 18-10" stroke-dasharray="3 4"/>
         <path d="M48 8c-5 0-8 3.5-8 8 0 6 8 13 8 13s8-7 8-13c0-4.5-3-8-8-8z" fill="#0b1626"/><circle cx="48" cy="16" r="3"/>
         <circle cx="14" cy="44" r="3.5" fill="currentColor"/></svg>`,
+      plan: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 30l-6 26M14 30l6 26M9 50h10" opacity=".7"/><circle cx="14" cy="24" r="3" fill="currentColor"/>
+        <path d="M7 17a10 10 0 0 1 14 0M3 12a16 16 0 0 1 22 0" opacity=".6"/>
+        <rect x="30" y="8" width="30" height="40" rx="4"/><path d="M36 16h18M36 22h12" opacity=".6"/>
+        <path d="M37 40v-6M44 40v-10M51 40v-14" stroke-width="3.2"/>
+        <circle cx="50" cy="54" r="7"/><path d="M47.5 54h5M50 51.5v5" stroke-width="2.6"/></svg>`,
     };
 
     /* Center visual: server rack + sync(+) + GPU chip */
@@ -668,7 +683,7 @@
     /* ---------- Feature data (angle = quadrant center, clockwise from +x) ---------- */
     const FEATURES = [
       {
-        key: 'myai', title: 'MyAI', color: '#6ee7f9', href: '/demo', angle: -135, pos: 'tl',
+        key: 'myai', title: 'MyAI', color: '#6ee7f9', href: '/demo', angle: -162,
         tag: '개인화 멀티 AI 비서',
         summary: '내 성향 반영 프롬프트로\n멀티 AI 질의 · 교차검증',
         brief: '로컬 LLM이 내 대화 이력과 선호도를 분석해 프롬프트를 자동 생성하고, 여러 Public AI에 병렬 질의한 뒤 교차검증·요약해 최종 답변을 제공합니다.',
@@ -678,7 +693,7 @@
         net: 'net_myai.png', flow: 'flow_myai.png',
       },
       {
-        key: 'dpi', title: 'DPI', color: '#a78bfa', href: '/demo_dpi', angle: -45, pos: 'tr',
+        key: 'dpi', title: 'DPI', color: '#a78bfa', href: '/demo_dpi', angle: -18,
         tag: '로컬 LLM 프롬프트 재작성',
         summary: '원본 질문을 정교한\n프롬프트로 재작성',
         brief: '원본 질문을 로컬 LLM이 의도·맥락이 분명한 고품질 프롬프트로 재작성해 Public AI에 전달하고, AI별 응답을 정리해 보여줍니다.',
@@ -688,7 +703,7 @@
         net: 'net_dpi.png', flow: 'flow_dpi.png',
       },
       {
-        key: 'travel', title: 'MyTrip Agent', color: '#fbbf24', href: '/demo_travel', angle: 45, pos: 'br',
+        key: 'travel', title: 'MyTrip Agent', color: '#fbbf24', href: '/demo_travel', angle: 54,
         tag: '개인 성향 반영 여행 Agent',
         summary: '2단계 질의로 수렴하는\n맞춤 여행 안내',
         brief: '개인 성향을 반영해 Public AI에 1차 질의, 로컬 LLM이 종합해 2차 질문으로 재질의한 뒤 Ollama 교차검증으로 최종 여행 안내를 제공합니다.',
@@ -698,7 +713,16 @@
         net: 'net_travel.png', flow: 'flow_travel.png',
       },
       {
-        key: 'compare', title: 'Compare', color: '#6ee7b7', href: '/demo_compare', angle: 135, pos: 'bl',
+        key: 'plan', title: '신규요금제 제안', sub: '(NWDAF 연동활용)', color: '#f472b6', href: '/demo_plan', angle: -90, status: 'dev',
+        tag: 'NWDAF 사용량 기반 맞춤형 요금제',
+        summary: '기지국·연령·서비스별 사용량으로\n신규 요금제 자동 기획',
+        brief: '기지국별 Data 과금 Packet을 Data Service ID 기준으로 누적한 사용량을 Local LLM이 분석해, 지역 · 연령대 · 서비스에 특화된 신규 요금제 기획안을 만들어 줍니다.',
+        desc: 'SKT NWDAF가 수집한 Data 과금 Packet을 기지국 · 지역 · Data Service ID · 연령대(MDN/IMSI 기준)별로 누적 관리하고, Local LLM이 이를 매번 분석해 서비스별 특화 신규 요금제 기획안을 제안합니다. 발표용 목업에서는 [요금제 분석] 버튼을 누르면 사용량 데이터를 임의로 생성해 분석합니다. (Block Diagram · Call Flow는 설계 중)',
+        steps: ['NWDAF 사용량 수집 (목업: 랜덤 생성)', '기지국 · 지역 · Service ID · 연령대별 DB 누적', '세그먼트별 사용량 집계', 'Local LLM이 패턴 분석 · 신규 요금제 기획', '요금제 제안 카드 및 분석 이력 제공'],
+        points: ['지역 · 연령 · 서비스 단위의 세분화된 요금제 기획', '가입자 식별정보는 사내 Local LLM에서만 처리', 'NWDAF 실연동 시 실시간 분석 구조로 확장', '분석할 때마다 새로운 기획안 생성'],
+      },
+      {
+        key: 'compare', title: 'Compare', color: '#6ee7b7', href: '/demo_compare', angle: 126,
         tag: 'Public AI 응답 수집 · 교차검증',
         summary: '여러 AI 답변 비교 후\n종합 결론 도출',
         brief: '선택한 Public AI들의 응답을 수집·저장하고, 로컬 LLM이 공통점과 차이점을 비교해 종합 결론을 만들어 줍니다.',
@@ -720,6 +744,7 @@
     const IMG_V = '?v=20261130';
     const NS = 'http://www.w3.org/2000/svg';
     const C = 400, R_OUT = 384, R_IN = 170, R_CORE = 152, GAP = 3;
+    const HALF = 180 / FEATURES.length;   // 기능 개수만큼 원을 균등 분할 (현재 5개 = 72도씩)
     const rad = d => d * Math.PI / 180;
     const pt = (r, d) => [C + r * Math.cos(rad(d)), C + r * Math.sin(rad(d))];
     const canHover = window.matchMedia('(hover: hover)').matches;
@@ -747,7 +772,7 @@
         <stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".32"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/>
         <animateTransform attributeName="gradientTransform" type="translate" from="-1 -1" to="1 1" dur="1.1s" begin="indefinite" fill="freeze"/>
       </linearGradient>
-      <clipPath id="cl-${f.key}"><path d="${sector(f.angle - 45 + GAP / 2, f.angle + 45 - GAP / 2)}"/></clipPath>`;
+      <clipPath id="cl-${f.key}"><path d="${sector(f.angle - HALF + GAP / 2, f.angle + HALF - GAP / 2)}"/></clipPath>`;
     });
 
     svg.innerHTML = `<defs>${defs}</defs>
@@ -757,7 +782,7 @@
 
     const segEls = [], labelEls = [];
     FEATURES.forEach((f, i) => {
-      const d = sector(f.angle - 45 + GAP / 2, f.angle + 45 - GAP / 2);
+      const d = sector(f.angle - HALF + GAP / 2, f.angle + HALF - GAP / 2);
       const g = document.createElementNS(NS, 'g');
       g.setAttribute('class', 'seg');
       g.setAttribute('tabindex', '0');
@@ -779,7 +804,7 @@
       lab.style.left = (lx / 8) + '%';
       lab.style.top = (ly / 8) + '%';
       lab.style.setProperty('--c', f.color);
-      lab.innerHTML = `<div class="icon">${ICONS[f.key]}</div><div class="t">${f.title}</div><div class="s">${f.summary.replace('\n', '<br>')}</div>`;
+      lab.innerHTML = `<div class="icon">${ICONS[f.key]}</div><div class="t">${f.title}</div>${f.sub ? `<div class="sub">${f.sub}</div>` : ''}<div class="s">${f.summary.replace('\n', '<br>')}</div>`;
       ringBox.appendChild(lab);
       labelEls.push(lab);
     });
@@ -806,15 +831,15 @@
     /* ---------- Rollover cards ---------- */
     const cards = FEATURES.map((f, i) => {
       const c = document.createElement('div');
-      c.className = `pcard ${f.pos[1] === 'l' ? 'dock-r' : 'dock-l'}`;
+      c.className = `pcard ${Math.cos(rad(f.angle)) < -0.01 ? 'dock-r' : 'dock-l'}`;
       c.style.setProperty('--c', f.color);
       c.innerHTML = `
         <div class="pc-head"><div class="icon">${ICONS[f.key]}</div>
-          <div><h3>${f.title}</h3><div class="tag">${f.tag}</div></div>
+          <div><h3>${f.title} ${f.sub || ''}</h3><div class="tag">${f.tag}</div></div>
           <button class="pc-x" aria-label="닫기">✕</button></div>
         <p class="pc-desc">${f.brief}</p>
-        <figure class="pc-fig"><figcaption>연동 구조 · Block Diagram</figcaption>
-          <img src="/static/images/${f.net}${IMG_V}" alt="${f.title} 연동 구조" loading="lazy"></figure>
+        ${f.net ? `<figure class="pc-fig"><figcaption>연동 구조 · Block Diagram</figcaption>
+          <img src="/static/images/${f.net}${IMG_V}" alt="${f.title} 연동 구조" loading="lazy"></figure>` : `<div class="pc-fig pc-tbd">Block Diagram · Call Flow 설계 중</div>`}
         <div class="pc-actions"><button type="button" class="pc-more">상세 설명</button><a href="${f.href}" class="pc-go">기능 열기 →</a></div>`;
       c.addEventListener('mouseenter', () => clearTimeout(hideT));
       c.addEventListener('mouseleave', () => scheduleHide());
@@ -927,7 +952,7 @@
       modal.innerHTML = `
         <div class="m-head">
           <div class="icon">${ICONS[f.key]}</div>
-          <div><h2 id="mTitle">${f.title}</h2><div class="tag">${f.tag}</div></div>
+          <div><h2 id="mTitle">${f.title} ${f.sub || ''}</h2><div class="tag">${f.tag}</div></div>
           <button class="m-close" aria-label="닫기">✕</button>
         </div>
         <p class="m-desc">${f.desc}</p>
@@ -1017,7 +1042,7 @@
       modal.style.setProperty('--c', '#6ee7f9');
       const done = FEATURES.map(f => `
         <div class="done" style="--k:${f.color}"><div class="icon">${ICONS[f.key]}</div>
-          <div><b>${f.title}</b><span>${f.tag}</span></div><em class="ok">완료</em></div>`).join('');
+          <div>${f.status === 'dev' ? '<em class="ok wip">개발 중</em>' : '<em class="ok">완료</em>'}<b>${f.title}</b><span>${f.tag}</span></div></div>`).join('');
       const ideas = TOP5.map((x, i) => `
         <article class="idea" style="--k:${x.color}; animation-delay:${0.08 * i}s">
           <div class="rank">${i + 1}</div>
@@ -1046,7 +1071,7 @@
         <p class="m-desc">엔텔스는 삼환빌딩 AI DATA센터에서 SKT 유휴서버 유지보수와 함께 Local LLM 기반 AI Agent를 개발합니다.
           아래는 이미 구현한 기능과, <b>대형 통신사가 데이터를 외부로 내보낼 수 없어 Local LLM으로만 풀 수 있는 업무</b>를 기준으로 선정한 다음 개발 후보 TOP 5입니다.</p>
 
-        <section class="rm-sec"><h3><span class="no">STEP 1</span>개발 완료 항목 <small>PoC 구현 · 시연 가능</small></h3>
+        <section class="rm-sec"><h3><span class="no">STEP 1</span>개발 완료 · 진행 항목 <small>PoC 구현 · 시연 가능 / 신규 기능 개발 중</small></h3>
           <div class="done-row">${done}</div></section>
 
         <section class="rm-sec"><h3><span class="no">STEP 2</span>통신사용 Local LLM Agent TOP 5 <small>선정 기준: 통신사 필요성 × 데이터 외부 반출 제약 × 기존 PoC 연계성</small></h3>

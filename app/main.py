@@ -182,6 +182,13 @@ async def demo_travel_ui():
     return FileResponse(STATIC_DIR / "demo_travel.html")
 
 
+# 맞춤형 요금제 분석 (NWDAF AI) — 설계: Doc/NWDAF_AI_요금제.md (현재 화면 골격만, API 미개발)
+@app.get("/demo_plan")
+@app.get("/demo_plan/")
+async def demo_plan_ui():
+    return FileResponse(STATIC_DIR / "demo_plan.html")
+
+
 from app.services.provider_quota_service import ProviderQuotaService
 
 
