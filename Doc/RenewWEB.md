@@ -112,7 +112,8 @@
 | `CORE_VIS` | 가운데 서버랙(깜빡이는 LED) + 회전 동기화 화살표 + 빨간 `+` + GPU 칩 SVG |
 | `FEATURES[4]` | `key,title,color,href,angle,pos(tl/tr/br/bl),tag,summary(원 안 2줄),brief(카드),desc,steps[],points[],net,flow` — 색: MyAI #6ee7f9, DPI #a78bfa, MyTrip #fbbf24, Compare #6ee7b7 |
 | `CORE` | 가운데 플랫폼 팝업 (desc: "SKT의 유휴 서버 자원에 GPU를 탑재하고, 엔텔스 삼환빌딩(AI DATA센터)에서…") |
-| `TOP5[5]` | RoadMap 통신사 Agent: `title,color,base,one,feats[],why,effect,tags[]` |
+| `TOP10[10]` | RoadMap 코어망 특화 Agent: `title,color,base,one,feats[],why,effect,conv(타 산업 사례 접목),nf(연동 NF·신규 장비),tags[]` |
+| `EQUIP[6]` | RoadMap STEP 3 신규 개발 제안 연동 장비·모듈: `n,d,r(관련 항목),k(color)` |
 | `PHASES[4]` | `t,h,c,items[]` (Phase 0 완료 ~ 3 장기) |
 | `REVENUE[4]` | 수익표: `name,sub,kind,k(color),detail,model,phase,amount('' → "입력 예정")`. 앞 3개가 우상단 패널 목록에 표시 |
 | `INVEST[2]` | SKT 투자(유휴서버 활용, GPU, 인프라, 학습 Data) / 엔텔스 투자(서버실 확장 및 보안 안정성, 연 서버 및 AI Agent 유지 보수, 신규 Agent 기능 개발) |
@@ -139,14 +140,13 @@
 12. RoadMap 팝업 문구를 `Doc/AI_Agent_RoadMap.md`로 추출 (회사 노트북에서 수정 예정)
 13. 커밋·push: `0557730` → `renewal_web_page`
 
-### 4-1. RoadMap TOP5 (현재 순위와 근거) — 선정 기준: 통신사 필요성 × 데이터 외부 반출 제약 × 기존 PoC 연계성
-1. **사내 생성형 AI 보안 Gateway** (DPI 확장, 가장 빠른 사업화)
-2. **고객센터 상담 Copilot** (MyAI 확장)
-3. **네트워크 장애 분석·복구 Agent** (NOC/AIOps/RCA)
-4. **스미싱·스팸·보이스피싱 탐지 Agent**
-5. **맞춤 요금제 추천·해지방어 Agent**
-- Phase 0 완료(PoC 4종) → 1 단기(①②) → 2 중기(③ + RAG 지식베이스) → 3 장기(④⑤ + 멀티 Agent 통합)
-- 상세 문구는 `Doc/AI_Agent_RoadMap.md` 참고. 정량 효과 수치는 넣지 않음(PoC 검증 필요 주석)
+### 4-1. RoadMap TOP10 (2026-12-02 개정) — 검토 주체: SKT Core Network 팀(PCF·NWDAF·HSS·NAG 등)
+- 기존 TOP5의 4번(스미싱·스팸·보이스피싱), 5번(요금제 추천·해지방어) 제외 → 코어망 운용 효율·안정성 중심 TOP10으로 재선정
+- 선정 기준: 운용 효율·안정성 기여 × 데이터 외부 반출 제약 × 타 산업 검증 사례 × 기존 PoC 연계성
+1. 코어망 장애 RCA·복구 가이드 Agent  2. 코어 장비 지식베이스 RAG  3. MOP 자동 생성·변경 리스크 검토  4. PCF 정책·NF 설정 사전 검증  5. NWDAF 자연어 망 분석
+6. 시그널링 폭주 예측·용량 계획  7. 코어 시그널링 보안 위협 탐지  8. HSS·UDM 가입자 데이터 정합성 감사  9. 사내 생성형 AI 보안 Gateway(개발·운용자용)  10. VoC ↔ 코어망 품질 연계
+- 팝업 구성: STEP 1 완료·진행 / STEP 2 TOP10(+공통 원칙: LLM은 분석·제안, 반영은 승인+OSS) / STEP 3 신규 연동 장비·모듈 / STEP 4 Phase 0~3
+- 상세 문구·참고 출처는 `Doc/AI_Agent_RoadMap.md` 참고. 정량 효과 수치는 넣지 않음(PoC 검증 필요 주석)
 
 ### 4-2. 투자 및 수익표 (현재 내용)
 | No | 수익 항목 | 수익 모델 | 성격 | 시기 | 금액 |
