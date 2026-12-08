@@ -20,7 +20,7 @@ class ProviderResponseStorageService:
 
     def format_markdown(self, conversation_id: int | str, provider_responses: list[dict[str, Any]]) -> str:
         lines: list[str] = []
-        lines.append("# Public AI Response Log")
+        lines.append("# Open AI Response Log")
         lines.append("")
         lines.append(f"- conversation_id: {conversation_id}")
         lines.append(f"- total_responses: {len(provider_responses or [])}")

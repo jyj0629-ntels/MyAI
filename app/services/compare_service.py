@@ -170,7 +170,7 @@ class CompareService:
         if not collected:
             self.repository.update_history_result(
                 history_id=history.id,
-                summary_result="수집된 Public AI 응답이 없어 요약을 생성할 수 없습니다.",
+                summary_result="수집된 Open AI 응답이 없어 요약을 생성할 수 없습니다.",
                 status="FAILED",
             )
             return self.get_detail(history.id)

@@ -24,7 +24,7 @@
 | `/home` | `app/static/home.html` | **리뉴얼한 메인 페이지 (이번 작업 대상)** |
 | `/demo`, `/ui` | `app/static/index.html` | MyAI (개인화 멀티 AI 비서) — `/ai/chat`, `/conversations/?feature=myai`, `/memory-items/user/{id}` |
 | `/demo_dpi` | `app/static/demo_dpi.html` | DPI (로컬 LLM 프롬프트 재작성 + 금지어) — `/ai_dpi/chat`, `/forbidden-terms/` |
-| `/demo_compare` | `app/static/demo_compare.html` | Compare (Public AI 응답 수집·교차검증) — `/compare/run`, `/compare/history` |
+| `/demo_compare` | `app/static/demo_compare.html` | Compare (Open AI 응답 수집·교차검증) — `/compare/run`, `/compare/history` |
 | `/demo_travel` | `app/static/demo_travel.html` | MyTrip Agent (2단계 질의 여행 Agent) — `/travel_compare/run`, `/travel_compare/history` |
 | `/ai/providers/status`, `/health`, `/health/db` | main.py | 상태 확인 |
 
@@ -52,8 +52,8 @@
 ┌ Top bar ─────────────────────────────────────────────────────────────┐
 │ [AAI] SKT AAI  (hover → "SKT Advanced AI")     MyAI DPI Compare MyTrip │
 └───────────────────────────────────────────────────────────────────────┘
-┌ SKT ──────────────────────────────┐  ┌ Public AI ─────────────────────┐
-│ ☁ SKT 유휴서버 활용 및 GPU, 인프라,  │  │ 🌐 Public AI (Copilot, Claude,   │
+┌ SKT ──────────────────────────────┐  ┌ Open AI ─────────────────────┐
+│ ☁ SKT 유휴서버 활용 및 GPU, 인프라,  │  │ 🌐 Open AI (Copilot, Claude,   │
 │        학습 Data 투자               │  │        ChatGPT and so on)       │
 └──────────────┬────────────────────┘  └───────────────┬───────────────┘
                │ 연동 (28px, 빛 점 상하 이동)              │ 연동
@@ -87,7 +87,7 @@
 | 상단 로고 hover | "AAI" → "Advanced AI" 로 슬라이드 교체, 아이콘 회전·글로우 |
 | ESC / 바깥 클릭 | 팝업 닫기 |
 | 터치 기기 | 첫 탭 = 카드 미리보기(하단 시트), 두 번째 탭 = 이동 |
-| 좁은 화면 | building 컨테이너 ≤1000px → 카드가 하단 bottom-sheet, 헤더·수익표 패널은 static 배치. ≤700px → 상단 SKT/Public AI 박스 축소 |
+| 좁은 화면 | building 컨테이너 ≤1000px → 카드가 하단 bottom-sheet, 헤더·수익표 패널은 static 배치. ≤700px → 상단 SKT/Open AI 박스 축소 |
 | 접근성 | 칸/코어/헤더/패널 모두 tabindex+role, Enter/Space 동작, `prefers-reduced-motion` 시 애니메이션 off |
 
 ### 2-2. 크기 규칙
@@ -100,7 +100,7 @@
 ## 3. home.html 코드 구조 (식별자 기준, 줄번호는 변동 가능)
 
 ### 3-1. CSS 섹션 (`<style>` 내 주석 순서)
-`:root` 토큰(--bg #070e1b, --primary #6ee7f9, --primary-2 #9a7bff, --text, --muted …) → Top bar(`.brand`, `.brand-mark`, `.aai .short/.long`) → Scene(`.scene` grid, `.building` = container `bld`, `.bld-head`, `.rm-pill`, `.bld-sub`, `.bld-svc`(번호 목록 counter)) → `.stage`/`.ring-box`(container `ring`) → Segments(`.seg`, `.hi`, `.edge`, `.wave`, `.seg.on`, `.seg.pending`, `.spin`, `.pulse`) → Labels(`.label .icon/.t/.s`, `.label.on`) → Core(`.core-label`, `.led`, `.gpu-glow`) → Rollover cards(`.pcard`, `.dock-l/.dock-r`, `.pc-*`) → 투자 및 수익표 panel(`.rev`, `.rev-list`, `.rev-icon`) → `@container bld (max-width:1000px)` → Link(`.link .track/.pkt/.cap`, 세로 toD/toU) → SKT/Public AI(`.skt`, `.skt.pai`, `.top-row`, `.top-col`) → `.hint` → Detail modal(`.modal`, `.modal.wide`, `.m-head/.m-desc/.m-cols/.m-box/.m-imgs/.m-actions(sticky)`, `.btn`) → 투자 및 수익표 popup(`.inv-row/.inv`, `.rv-wrap/.rv-table`) → RoadMap popup(`.rm-sec`, `.done-row/.done`, `.top5/.idea/.rank/.grid3/.cell/.tags`, `.phases/.phase`, `.rm-note`) → Warp(`.warp`, `.w-*`) → reduced-motion
+`:root` 토큰(--bg #070e1b, --primary #6ee7f9, --primary-2 #9a7bff, --text, --muted …) → Top bar(`.brand`, `.brand-mark`, `.aai .short/.long`) → Scene(`.scene` grid, `.building` = container `bld`, `.bld-head`, `.rm-pill`, `.bld-sub`, `.bld-svc`(번호 목록 counter)) → `.stage`/`.ring-box`(container `ring`) → Segments(`.seg`, `.hi`, `.edge`, `.wave`, `.seg.on`, `.seg.pending`, `.spin`, `.pulse`) → Labels(`.label .icon/.t/.s`, `.label.on`) → Core(`.core-label`, `.led`, `.gpu-glow`) → Rollover cards(`.pcard`, `.dock-l/.dock-r`, `.pc-*`) → 투자 및 수익표 panel(`.rev`, `.rev-list`, `.rev-icon`) → `@container bld (max-width:1000px)` → Link(`.link .track/.pkt/.cap`, 세로 toD/toU) → SKT/Open AI(`.skt`, `.skt.pai`, `.top-row`, `.top-col`) → `.hint` → Detail modal(`.modal`, `.modal.wide`, `.m-head/.m-desc/.m-cols/.m-box/.m-imgs/.m-actions(sticky)`, `.btn`) → 투자 및 수익표 popup(`.inv-row/.inv`, `.rv-wrap/.rv-table`) → RoadMap popup(`.rm-sec`, `.done-row/.done`, `.top5/.idea/.rank/.grid3/.cell/.tags`, `.phases/.phase`, `.rm-note`) → Warp(`.warp`, `.w-*`) → reduced-motion
 
 ### 3-2. HTML 골격
 `canvas#net`(배경 네트워크 파티클) → `.topbar`(brand + menu 링크 4개) → `main > .scene` [ `.top-row` [ `.top-col`(aside.skt + .link) , `.top-col`(aside.skt.pai + .link) ] , `section.building` [ `header.bld-head#bldHead` , `aside.rev#revPanel`(ul#revList는 JS로 채움) , `.stage#stage > .ring-box#ringBox > svg#ring` ] ] → `.hint` → `.modal-bg#modalBg > .modal#modal` → `.warp#warp`
@@ -136,7 +136,7 @@
 8. SKT 문구 → **"유휴서버 활용 및 GPU, 인프라, 학습 Data 투자"**
 9. 빌딩 부제 → 서비스 제공 항목 목록: **1) 서버실 확장 및 보안 안정성, 연 서버 및 AI Agent 유지 보수 투자 / 2) 신규 Agent 기능 개발 투자** ("연 서버"는 사용자 원문 그대로 — "연간"인지 미확인)
 10. Roll Over 2초/Roll Out 1초 → 체감 느림 → **1초 / 0.5초**로 확정. 연동 간격 축소(28px). 우상단 **"엔텔스 투자 및 수익표(RoadMap)"** 패널 + 표 팝업
-11. 상단을 **SKT(좌) + Public AI (Copilot, Claude, ChatGPT and so on)(우)** 두 박스로, 각각 연동 선
+11. 상단을 **SKT(좌) + Open AI (Copilot, Claude, ChatGPT and so on)(우)** 두 박스로, 각각 연동 선
 12. RoadMap 팝업 문구를 `Doc/AI_Agent_RoadMap.md`로 추출 (회사 노트북에서 수정 예정)
 13. 커밋·push: `0557730` → `renewal_web_page`
 
@@ -179,6 +179,6 @@
 - [ ] 사용자가 `Doc/AI_Agent_RoadMap.md` 수정본 전달 예정 → `TOP5`, `PHASES`, RoadMap 소개 문구 반영 + md 동기화
 - [ ] 투자 및 수익표: 금액·합계 입력, 4번 항목(학습 Data) 유지 여부 확인, 문구 확정 (원하면 수익표도 md로 추출)
 - [ ] "연 서버" 표현 확인 ("연간 서버"인지)
-- [ ] Public AI 박스 클릭 동작(현재 없음) 필요 여부
+- [ ] Open AI 박스 클릭 동작(현재 없음) 필요 여부
 - [ ] `BlockDiagram_PPT/MyAI_LocalLLM_Agent_Proposal_Draft.pptx` 커밋 여부 사용자 확인
 - (참고) 백엔드 개선 과제는 `Doc/Kiro_Review.md` Action Items

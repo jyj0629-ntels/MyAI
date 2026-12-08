@@ -342,7 +342,7 @@
     .skt .big { font-size: 1.9rem; line-height: 1.1; }
     .skt .sub { font-size: 0.98rem; color: #c4d6e8; }
 
-    /* top row: SKT (left) + Public AI (right), each linked down to the building */
+    /* top row: SKT (left) + Open AI (right), each linked down to the building */
     .top-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .top-col { display: flex; flex-direction: column; min-width: 0; }
     .top-col .skt { flex: 1; flex-wrap: wrap; }
@@ -566,7 +566,7 @@
             <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c5 5 7 11 7 18s-2 13-7 18c-5-5-7-11-7-18s2-13 7-18z" opacity=".8"/>
             </svg>
-            <div class="big">Public AI</div>
+            <div class="big">Open AI</div>
             <div class="sub">(Copilot, Claude, ChatGPT and so on)</div>
           </aside>
           <div class="link" aria-hidden="true">
@@ -696,8 +696,8 @@
         key: 'myai', title: 'MyAI', color: '#6ee7f9', href: '/demo', angle: -162,
         tag: '개인화 멀티 AI 비서',
         summary: '내 성향 반영 프롬프트로\n멀티 AI 질의 · 교차검증',
-        brief: '로컬 LLM이 내 대화 이력과 선호도를 분석해 프롬프트를 자동 생성하고, 여러 Public AI에 병렬 질의한 뒤 교차검증·요약해 최종 답변을 제공합니다.',
-        desc: '로컬 LLM이 사용자의 대화 이력과 선호도(장기 메모리)를 분석해 나에게 맞는 프롬프트를 자동 생성하고, 여러 Public AI에 병렬로 질의한 뒤 응답을 교차검증·요약해 하나의 최종 답변으로 제공합니다.',
+        brief: '로컬 LLM이 내 대화 이력과 선호도를 분석해 프롬프트를 자동 생성하고, 여러 Open AI에 병렬 질의한 뒤 교차검증·요약해 최종 답변을 제공합니다.',
+        desc: '로컬 LLM이 사용자의 대화 이력과 선호도(장기 메모리)를 분석해 나에게 맞는 프롬프트를 자동 생성하고, 여러 Open AI에 병렬로 질의한 뒤 응답을 교차검증·요약해 하나의 최종 답변으로 제공합니다.',
         steps: ['사용자 질문 입력', '로컬 LLM이 메모리·선호도를 반영해 프롬프트 생성', 'Gemini · OpenAI · Groq · Mistral 등 병렬 질의', '응답 교차검증 및 핵심 요약', '최종 답변 제공 + 대화 메모리 갱신'],
         points: ['사용자 성향 기반 자동 프롬프트 생성', '장기 메모리 추출·통합으로 점점 똑똑해짐', '여러 AI 응답의 공통점·차이점 검증', '개인정보는 로컬 서버 안에서 처리'],
         net: 'net_myai.png', flow: 'flow_myai.png',
@@ -706,9 +706,9 @@
         key: 'dpi', title: 'DPI', color: '#a78bfa', href: '/demo_dpi', angle: -18,
         tag: '로컬 LLM 프롬프트 재작성',
         summary: '원본 질문을 정교한\n프롬프트로 재작성',
-        brief: '원본 질문을 로컬 LLM이 의도·맥락이 분명한 고품질 프롬프트로 재작성해 Public AI에 전달하고, AI별 응답을 정리해 보여줍니다.',
-        desc: '사용자의 원본 질문을 로컬 LLM이 의도·맥락이 분명한 고품질 프롬프트로 재작성한 뒤 Public AI에 전달합니다. 같은 질문이라도 더 정확하고 풍부한 응답을 얻을 수 있으며, 전송된 프롬프트와 AI별 응답을 이력으로 확인할 수 있습니다.',
-        steps: ['원본 질문 입력', '로컬 LLM이 의도 분석 후 프롬프트 재작성', '재작성된 프롬프트를 Public AI에 전달', 'AI별 응답 수집 및 결과 정리', '이력에서 전송 프롬프트 · 응답 재열람'],
+        brief: '원본 질문을 로컬 LLM이 의도·맥락이 분명한 고품질 프롬프트로 재작성해 Open AI에 전달하고, AI별 응답을 정리해 보여줍니다.',
+        desc: '사용자의 원본 질문을 로컬 LLM이 의도·맥락이 분명한 고품질 프롬프트로 재작성한 뒤 Open AI에 전달합니다. 같은 질문이라도 더 정확하고 풍부한 응답을 얻을 수 있으며, 전송된 프롬프트와 AI별 응답을 이력으로 확인할 수 있습니다.',
+        steps: ['원본 질문 입력', '로컬 LLM이 의도 분석 후 프롬프트 재작성', '재작성된 프롬프트를 Open AI에 전달', 'AI별 응답 수집 및 결과 정리', '이력에서 전송 프롬프트 · 응답 재열람'],
         points: ['질문 품질을 자동으로 끌어올림', '원본 vs 재작성 프롬프트 비교', 'Provider별 응답을 한 화면에서 확인', '이력 클릭 시 상세 팝업 제공'],
         net: 'net_dpi.png', flow: 'flow_dpi.png',
       },
@@ -716,9 +716,9 @@
         key: 'travel', title: 'MyTrip Agent', color: '#fbbf24', href: '/demo_travel', angle: 54,
         tag: '개인 성향 반영 여행 Agent',
         summary: '2단계 질의로 수렴하는\n맞춤 여행 안내',
-        brief: '개인 성향을 반영해 Public AI에 1차 질의, 로컬 LLM이 종합해 2차 질문으로 재질의한 뒤 Ollama 교차검증으로 최종 여행 안내를 제공합니다.',
-        desc: '개인 성향을 반영해 여러 Public AI에 1차 질의하고, 로컬 LLM이 답변을 종합해 더 구체적인 2차 질문을 만들어 재질의합니다. 마지막으로 로컬 LLM(Ollama)이 교차검증해 나에게 맞는 최종 여행 안내를 제공합니다.',
-        steps: ['여행 조건 · 개인 성향 입력', 'STEP 1: 여러 Public AI에 1차 질의', '로컬 LLM이 1차 답변 종합 → 2차 질문 생성', 'STEP 2: Public AI 재질의', 'Ollama 교차검증 후 최종 여행 안내'],
+        brief: '개인 성향을 반영해 Open AI에 1차 질의, 로컬 LLM이 종합해 2차 질문으로 재질의한 뒤 Ollama 교차검증으로 최종 여행 안내를 제공합니다.',
+        desc: '개인 성향을 반영해 여러 Open AI에 1차 질의하고, 로컬 LLM이 답변을 종합해 더 구체적인 2차 질문을 만들어 재질의합니다. 마지막으로 로컬 LLM(Ollama)이 교차검증해 나에게 맞는 최종 여행 안내를 제공합니다.',
+        steps: ['여행 조건 · 개인 성향 입력', 'STEP 1: 여러 Open AI에 1차 질의', '로컬 LLM이 1차 답변 종합 → 2차 질문 생성', 'STEP 2: Open AI 재질의', 'Ollama 교차검증 후 최종 여행 안내'],
         points: ['Agent 방식의 다단계 자동 질의', '개인 성향 기반 일정 · 장소 추천', '여러 AI 의견을 하나로 수렴', '단계별 결과 이력 확인'],
         net: 'net_travel.png', flow: 'flow_travel.png',
       },
@@ -733,11 +733,11 @@
       },
       {
         key: 'compare', title: 'Compare', color: '#6ee7b7', href: '/demo_compare', angle: 126,
-        tag: 'Public AI 응답 수집 · 교차검증',
+        tag: 'Open AI 응답 수집 · 교차검증',
         summary: '여러 AI 답변 비교 후\n종합 결론 도출',
-        brief: '선택한 Public AI들의 응답을 수집·저장하고, 로컬 LLM이 공통점과 차이점을 비교해 종합 결론을 만들어 줍니다.',
-        desc: '선택한 Public AI들의 응답을 수집·저장하고, 로컬 LLM이 공통점과 차이점을 비교 분석해 신뢰도 높은 종합 결론을 만들어 줍니다. 비교 이력도 언제든 다시 열람할 수 있습니다.',
-        steps: ['질문 입력 및 비교할 AI 선택', '각 Public AI 응답 수집·저장', '로컬 LLM이 공통점 / 차이점 분석', '종합 결론 생성', '비교 이력 저장 및 재열람'],
+        brief: '선택한 Open AI들의 응답을 수집·저장하고, 로컬 LLM이 공통점과 차이점을 비교해 종합 결론을 만들어 줍니다.',
+        desc: '선택한 Open AI들의 응답을 수집·저장하고, 로컬 LLM이 공통점과 차이점을 비교 분석해 신뢰도 높은 종합 결론을 만들어 줍니다. 비교 이력도 언제든 다시 열람할 수 있습니다.',
+        steps: ['질문 입력 및 비교할 AI 선택', '각 Open AI 응답 수집·저장', '로컬 LLM이 공통점 / 차이점 분석', '종합 결론 생성', '비교 이력 저장 및 재열람'],
         points: ['AI별 답변 편차를 한눈에 파악', '로컬 LLM의 중립적 교차검증', '할루시네이션 위험 감소', '이력 기반 재검토 가능'],
         net: 'net_compare.png', flow: 'flow_compare.png',
       },
@@ -746,12 +746,12 @@
     const CORE = {
       key: 'core', title: 'SKT 유휴서버 + GPU', color: '#6ee7f9',
       tag: 'Local LLM & AI Agent 플랫폼 기반',
-      desc: 'SKT의 유휴 서버 자원에 GPU를 탑재하고, 엔텔스 삼환빌딩(AI DATA센터)에서 서버 유지보수와 함께 Local LLM(Ollama)과 AI Agent를 직접 개발·운영하여 MyAI 기능 전체를 구현합니다. 사용자 데이터와 개인화 메모리는 로컬 서버 안에서 처리하고, 필요한 경우에만 Public AI를 호출해 비용과 보안을 함께 잡습니다.',
-      steps: ['SKT 유휴서버 재활용 + GPU 탑재', 'Local LLM(Ollama) 추론 서버 구동', 'Agent: 프롬프트 생성 · 질의 오케스트레이션 · 교차검증', '사용자 메모리 / 이력 DB 로컬 저장', 'Public AI(Gemini · OpenAI · Groq · Mistral) 연동'],
-      points: ['유휴 인프라 활용으로 비용 절감', '개인정보가 외부로 나가지 않는 구조', 'Public AI 의존도를 줄이는 하이브리드 구성', '기능 추가가 쉬운 Agent 확장 구조'],
+      desc: 'SKT의 유휴 서버 자원에 GPU를 탑재하고, 엔텔스 삼환빌딩(AI DATA센터)에서 서버 유지보수와 함께 Local LLM(Ollama)과 AI Agent를 직접 개발·운영하여 MyAI 기능 전체를 구현합니다. 사용자 데이터와 개인화 메모리는 로컬 서버 안에서 처리하고, 필요한 경우에만 Open AI를 호출해 비용과 보안을 함께 잡습니다.',
+      steps: ['SKT 유휴서버 재활용 + GPU 탑재', 'Local LLM(Ollama) 추론 서버 구동', 'Agent: 프롬프트 생성 · 질의 오케스트레이션 · 교차검증', '사용자 메모리 / 이력 DB 로컬 저장', 'Open AI(Gemini · OpenAI · Groq · Mistral) 연동'],
+      points: ['유휴 인프라 활용으로 비용 절감', '개인정보가 외부로 나가지 않는 구조', 'Open AI 의존도를 줄이는 하이브리드 구성', '기능 추가가 쉬운 Agent 확장 구조'],
     };
 
-    const IMG_V = '?v=20261130';
+    const IMG_V = '?v=20261208';
     const NS = 'http://www.w3.org/2000/svg';
     const C = 400, R_OUT = 384, R_IN = 170, R_CORE = 152, GAP = 3;
     const HALF = 180 / FEATURES.length;   // 기능 개수만큼 원을 균등 분할 (현재 5개 = 72도씩)

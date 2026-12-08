@@ -21,7 +21,7 @@ _PoC 구현 · 시연 가능 / 신규 기능 개발 중_
 | MyAI | 개인화 멀티 AI 비서 | 완료 |
 | DPI | 로컬 LLM 프롬프트 재작성 | 완료 |
 | MyTrip Agent | 개인 성향 반영 여행 Agent | 완료 |
-| Compare | Public AI 응답 수집 · 교차검증 | 완료 |
+| Compare | Open AI 응답 수집 · 교차검증 | 완료 |
 | 신규요금제 제안 | NWDAF 연동 데이터 기반 요금제 기획 | 개발 중 |
 
 ---

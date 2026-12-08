@@ -94,7 +94,7 @@ MyAI는 아래 7개 핵심 영역으로 구성합니다.
    |  - Local Notes / Diary            |
    |  - User Preferences               |
    v                                    v
-[Normalized Data Layer]         [Public AI Orchestrator]
+[Normalized Data Layer]         [Open AI Orchestrator]
    |                                    |
    +------------> [PostgreSQL] <--------+
       |
@@ -138,7 +138,7 @@ MyAI는 아래 7개 핵심 영역으로 구성합니다.
 
 - FastAPI 기반 API
 - SQLAlchemy 기반 DB 모델
-- Provider registry 기반 Public AI 연동
+- Provider registry 기반 Open AI 연동
 - Personalization layer 기반 사용자 context 구성
 - Multi-provider orchestration 구조
 
@@ -241,7 +241,7 @@ MyAI는 아래 7개 핵심 영역으로 구성합니다.
 
 ---
 
-### 7.4 Public AI Orchestrator
+### 7.4 Open AI Orchestrator
 
 기본 구조:
 
@@ -577,7 +577,7 @@ CREATE TABLE workflow_definition (
 | Personalization | Profile Analyzer | 성향/관심사 분석 | Python | 사용자 중심 핵심 |
 | Memory | PostgreSQL + summary tables | 메모리 저장/조회 | SQL / Python | 핵심 DB |
 | Local AI | Ollama | 요약, 판단, 보조 추론 | Go / 모델 | 로컬 개인 데이터 보호 |
-| Public AI | Gemini, GPT, Copilot | 외부 질문/비교 | REST API | 외부 연동 |
+| Open AI | Gemini, GPT, Copilot | 외부 질문/비교 | REST API | 외부 연동 |
 | Sync | Calendar + Mail fetchers | 일정/메일 연동 | Python | OAuth 사용 |
 | Search/Wiki | markdown + SQLite FTS or PostgreSQL full-text | 요약 검색 | Python / SQL | 매우 중요 |
 | Debug/QA | Logging, tests, health checks | 문제 확인, 재현 | Python / pytest | 필수 |

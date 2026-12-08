@@ -243,7 +243,7 @@
       <div class="top-actions">
         <span class="pill tag">금지어 자동 감지</span>
         <span class="pill tag">Local LLM 재작성</span>
-        <span class="pill tag">Public AI 안전 전송</span>
+        <span class="pill tag">Open AI 안전 전송</span>
       </div>
     </div>
   </div>
@@ -251,7 +251,7 @@
   <div class="app">
     <aside>
       <div class="panel">
-        <h3>Public AI 대상</h3>
+        <h3>Open AI 대상</h3>
         <div id="providerList"></div>
         <span class="badge">Local LLM 재작성 후 전송</span>
       </div>
@@ -279,7 +279,7 @@
       <div class="chat-head">
         <div>
           <h3 style="margin:0;">Private AI 대화</h3>
-          <small style="color:var(--muted);">질문은 로컬 LLM이 금지어를 우회 표현으로 재작성한 뒤 Public AI로 전송됩니다.</small>
+          <small style="color:var(--muted);">질문은 로컬 LLM이 금지어를 우회 표현으로 재작성한 뒤 Open AI로 전송됩니다.</small>
         </div>
         <div class="chat-state"><span class="dot"></span><span id="chatStatus">연결 중</span></div>
       </div>
@@ -305,12 +305,12 @@
   <div class="modal" id="responseModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 style="margin:0;">Public AI 응답 비교</h3>
+        <h3 style="margin:0;">Open AI 응답 비교</h3>
         <button class="secondary" id="closeModalBtn" type="button">닫기</button>
       </div>
       <div class="modal-body">
         <div class="resp-box" id="sentPromptBox" style="display:none; margin-bottom:14px;">
-          <div class="resp-label"><span>Public AI에 질문한 프롬프트 (금지어 재작성 후)</span></div>
+          <div class="resp-label"><span>Open AI에 질문한 프롬프트 (금지어 재작성 후)</span></div>
           <pre class="resp-text"></pre>
         </div>
         <div class="resp-grid" id="respGrid"></div>
@@ -462,8 +462,8 @@
         const hint = document.createElement('span');
         hint.className = 'hint';
         hint.textContent = respCount > 0
-          ? `클릭하면 Public AI에 질문한 프롬프트와 응답 ${respCount}개를 팝업으로 확인할 수 있습니다.`
-          : '클릭하면 저장된 Public AI 응답 여부를 확인할 수 있습니다.';
+          ? `클릭하면 Open AI에 질문한 프롬프트와 응답 ${respCount}개를 팝업으로 확인할 수 있습니다.`
+          : '클릭하면 저장된 Open AI 응답 여부를 확인할 수 있습니다.';
         bubble.appendChild(hint);
         bubble.addEventListener('click', () => openModal(meta.providerResponses || [], meta.sentPrompt));
       }
@@ -506,7 +506,7 @@
       }
       respGrid.innerHTML = '';
       if (!Array.isArray(providerResponses) || !providerResponses.length) {
-        respGrid.innerHTML = '<div class="resp-box"><div class="resp-label">응답 정보</div><pre class="resp-text">저장된 Public AI 응답이 없습니다.</pre></div>';
+        respGrid.innerHTML = '<div class="resp-box"><div class="resp-label">응답 정보</div><pre class="resp-text">저장된 Open AI 응답이 없습니다.</pre></div>';
       } else {
         providerResponses.forEach((item) => {
           const box = document.createElement('div');

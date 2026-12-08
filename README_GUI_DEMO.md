@@ -19,7 +19,7 @@ Then open:
 
 ## Demo flow
 - The page shows a modern AI assistant layout.
-- The left panel simulates connected public AI providers such as ChatGPT, Gemini, Groq, and Meta AI.
+- The left panel simulates connected Open AI providers such as ChatGPT, Gemini, Groq, and Meta AI.
 - The center area looks like a production chat assistant interface.
 - The UI concept demonstrates buy/recommendation context and development context learning in a service-like format.
 

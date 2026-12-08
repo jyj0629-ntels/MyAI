@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MyAI · Public AI 비교 요약 (/demo_compare)</title>
+  <title>MyAI · Open AI 비교 요약 (/demo_compare)</title>
   <style>
     :root {
       --bg: #09111f;
@@ -199,10 +199,10 @@
         <a href="/home" title="홈으로" style="display:inline-flex;">
           <img src="/static/images/home_logo.png" alt="홈" />
         </a>
-        <div class="brand-name">MyAI · Public AI 비교 요약</div>
+        <div class="brand-name">MyAI · Open AI 비교 요약</div>
       </div>
       <div class="top-actions">
-        <span class="pill tag">Public AI 응답 수집</span>
+        <span class="pill tag">Open AI 응답 수집</span>
         <span class="pill tag">교차 검증 요약</span>
         <span class="pill" id="connState">준비됨</span>
       </div>
@@ -215,9 +215,9 @@
       <div>
         <div class="panel">
           <h3>질문 입력</h3>
-          <textarea id="question" placeholder="여러 Public AI에게 물어볼 질문을 입력하세요."></textarea>
+          <textarea id="question" placeholder="여러 Open AI에게 물어볼 질문을 입력하세요."></textarea>
 
-          <label class="field-label">수집 대상 Public AI</label>
+          <label class="field-label">수집 대상 Open AI</label>
           <div class="checks">
             <label class="check"><input type="checkbox" value="gemini" checked /> Gemini</label>
             <label class="check"><input type="checkbox" value="groq" checked /> Groq</label>
@@ -248,7 +248,7 @@
         <h3>종합 요약 및 교차 검증 <span class="muted" id="summaryModel"></span></h3>
         <div class="summary-box" id="summaryBox">질문을 입력하고 [비교 및 요약 실행]을 누르세요.</div>
         <div class="muted" id="summaryHint" style="margin-top:10px;font-size:0.85rem;display:none;">
-          ▶ 위 결과를 클릭하면 각 Public AI의 원본 응답을 팝업으로 볼 수 있습니다.
+          ▶ 위 결과를 클릭하면 각 Open AI의 원본 응답을 팝업으로 볼 수 있습니다.
         </div>
       </div>
     </div>
@@ -258,7 +258,7 @@
   <div id="responseModal" class="response-modal" aria-hidden="true">
     <div class="response-modal-card">
       <div class="response-modal-header">
-        <h3 style="margin:0;">각 Public AI 원본 응답</h3>
+        <h3 style="margin:0;">각 Open AI 원본 응답</h3>
         <button id="closeResponseModalBtn" type="button" class="pill" style="cursor:pointer;">닫기</button>
       </div>
       <div class="response-grid" id="responseGrid"></div>
@@ -342,7 +342,7 @@
       currentSources = Array.isArray(detail.source_responses) ? detail.source_responses : [];
       if (currentSources.length) {
         summaryBox.classList.add('clickable');
-        summaryBox.title = '클릭하면 각 Public AI 원본 응답을 볼 수 있습니다.';
+        summaryBox.title = '클릭하면 각 Open AI 원본 응답을 볼 수 있습니다.';
         summaryHint.style.display = 'block';
       } else {
         summaryBox.classList.remove('clickable');
@@ -357,7 +357,7 @@
       const providers = selectedProviders();
       if (!providers.length) { setBusy(false, '수집 대상 AI를 하나 이상 선택하세요.'); return; }
 
-      setBusy(true, 'Public AI 응답 수집 및 Local LLM 요약 중... (수십 초 소요될 수 있습니다)');
+      setBusy(true, 'Open AI 응답 수집 및 Local LLM 요약 중... (수십 초 소요될 수 있습니다)');
       summaryBox.textContent = '';
       responseGrid.innerHTML = '';
       try {

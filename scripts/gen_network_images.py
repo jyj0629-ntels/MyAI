@@ -93,15 +93,15 @@ def base(title, subtitle):
 
 
 def render_myai():
-    img, d = base("MyAI · 연동망 구성도", "브라우저 → FastAPI(myai-api) → 로컬 LLM / Public AI / DB")
+    img, d = base("MyAI · 연동망 구성도", "브라우저 → FastAPI(myai-api) → 로컬 LLM / Open AI / DB")
     # Browser
     _node(d, (40, 250, 240, 340), "사용자 브라우저", "/demo", PRIMARY)
     # API
     _node(d, (400, 250, 620, 340), "myai-api", "FastAPI (Docker)", PRIMARY)
     # Ollama
     _node(d, (760, 140, 960, 220), "Ollama", "로컬 LLM (브레인/요약)", GREEN)
-    # Public AI
-    _node(d, (760, 260, 960, 340), "Public AI", "Gemini/Groq/Mistral", PURPLE)
+    # Open AI
+    _node(d, (760, 260, 960, 340), "Open AI", "Gemini/Groq/Mistral", PURPLE)
     # Postgres
     _node(d, (760, 380, 960, 460), "PostgreSQL", "대화/메모리/이력", AMBER)
 
@@ -109,32 +109,32 @@ def render_myai():
     _arrow(d, (620, 285), (760, 190), GREEN, "HTTP :11434")
     _arrow(d, (620, 295), (760, 300), PURPLE, "API 키")
     _arrow(d, (620, 305), (760, 415), AMBER, "SQL :5432")
-    d.text((40, 500), "· 로컬 LLM(Ollama)로 프롬프트 생성·요약, 여러 Public AI 병렬 호출 후 교차검증·합의.", font=_font(16), fill=MUTED)
+    d.text((40, 500), "· 로컬 LLM(Ollama)로 프롬프트 생성·요약, 여러 Open AI 병렬 호출 후 교차검증·합의.", font=_font(16), fill=MUTED)
     d.text((40, 528), "· 모든 요청/응답/메모리는 PostgreSQL에 저장(이력 관리).", font=_font(16), fill=MUTED)
     img.save(os.path.join(OUT_DIR, "net_myai.png"))
     print("saved net_myai.png")
 
 
 def render_dpi():
-    img, d = base("DPI · 연동망 구성도", "브라우저 → FastAPI → (금지어 필터+로컬 LLM 재작성) → Public AI")
+    img, d = base("DPI · 연동망 구성도", "브라우저 → FastAPI → (금지어 필터+로컬 LLM 재작성) → Open AI")
     _node(d, (40, 250, 240, 340), "사용자 브라우저", "/demo_dpi", PRIMARY)
     _node(d, (400, 250, 620, 340), "myai-api", "FastAPI (Docker)", PRIMARY)
     _node(d, (760, 130, 960, 210), "Ollama", "로컬 LLM 재작성", GREEN)
     _node(d, (760, 250, 960, 330), "PostgreSQL", "금지어/이력", AMBER)
-    _node(d, (760, 370, 960, 450), "Public AI", "Gemini/Groq/Mistral", PURPLE)
+    _node(d, (760, 370, 960, 450), "Open AI", "Gemini/Groq/Mistral", PURPLE)
 
     _arrow(d, (240, 295), (400, 295), PRIMARY, "HTTP :8000")
     _arrow(d, (620, 285), (760, 180), GREEN, "재작성")
     _arrow(d, (620, 295), (760, 290), AMBER, "금지어 조회")
     _arrow(d, (620, 305), (760, 405), PURPLE, "정제된 프롬프트")
     d.text((40, 500), "· 원본 질문에서 금지어(사내보안 용어)를 걸러내고, 로컬 LLM이 안전한 프롬프트로 재작성.", font=_font(16), fill=MUTED)
-    d.text((40, 528), "· 재작성된 프롬프트만 Public AI로 전송하여 민감정보 유출을 차단.", font=_font(16), fill=MUTED)
+    d.text((40, 528), "· 재작성된 프롬프트만 Open AI로 전송하여 민감정보 유출을 차단.", font=_font(16), fill=MUTED)
     img.save(os.path.join(OUT_DIR, "net_dpi.png"))
     print("saved net_dpi.png")
 
 
 def render_compare():
-    img, d = base("Compare · 연동망 구성도", "브라우저 → FastAPI → 웹수집(Public AI) → 로컬 LLM 교차검증")
+    img, d = base("Compare · 연동망 구성도", "브라우저 → FastAPI → 웹수집(Open AI) → 로컬 LLM 교차검증")
     _node(d, (40, 250, 240, 340), "사용자 브라우저", "/demo_compare", PRIMARY)
     _node(d, (400, 250, 620, 340), "myai-api", "FastAPI (Docker)", PRIMARY)
     _node(d, (760, 130, 960, 210), "웹 수집기", "ChatGPT/Claude/Gemini", PURPLE)
@@ -145,7 +145,7 @@ def render_compare():
     _arrow(d, (620, 285), (760, 180), PURPLE, "웹 스크랩")
     _arrow(d, (620, 295), (760, 290), GREEN, "요약 요청")
     _arrow(d, (620, 305), (760, 405), AMBER, "저장")
-    d.text((40, 500), "· 여러 Public AI의 웹 응답을 수집·저장한 뒤, 로컬 LLM이 공통점/차이점을 비교·종합.", font=_font(16), fill=MUTED)
+    d.text((40, 500), "· 여러 Open AI의 웹 응답을 수집·저장한 뒤, 로컬 LLM이 공통점/차이점을 비교·종합.", font=_font(16), fill=MUTED)
     d.text((40, 528), "· (현재 웹 수집기는 목업, Playwright 연결 시 실제 웹 응답으로 대체)", font=_font(16), fill=MUTED)
     img.save(os.path.join(OUT_DIR, "net_compare.png"))
     print("saved net_compare.png")
