@@ -198,7 +198,7 @@ async def provider_status():
         providers = await ProviderQuotaService.get_status()
         return {
             "providers": providers,
-            "note": "Public AI vendors do not provide a common quota API. Remaining quota is displayed only when the provider exposes it; otherwise the value is shown as unknown.",
+            "note": "Open AI vendors do not provide a common quota API. Remaining quota is displayed only when the provider exposes it; otherwise the value is shown as unknown.",
         }
     except Exception as exc:
         return {

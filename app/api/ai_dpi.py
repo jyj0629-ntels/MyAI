@@ -43,7 +43,7 @@ orchestrator = create_orchestrator()
 async def dpi_chat(
     request: AIRequest = Body(
         ...,
-        description="사용자 질문. 금지어 재작성 후 Public AI로 전송됩니다.",
+        description="사용자 질문. 금지어 재작성 후 Open AI로 전송됩니다.",
     ),
     http_request: Request = None,
     db: Session = Depends(get_db),
@@ -175,7 +175,7 @@ async def dpi_chat(
     if not responses:
         raise HTTPException(
             status_code=502,
-            detail="Public AI 응답을 받지 못했습니다. Provider 설정/API 키를 확인하세요.",
+            detail="Open AI 응답을 받지 못했습니다. Provider 설정/API 키를 확인하세요.",
         )
 
     best = responses[0]

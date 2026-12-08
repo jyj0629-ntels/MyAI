@@ -101,7 +101,7 @@
 ### 4-2. API 서버 (`myai-api`) — 3대
 | 항목 | 사양 |
 |---|---|
-| 역할 | FastAPI, Public AI(Gemini, Groq, Mistral) 동시 호출, 세션 처리 |
+| 역할 | FastAPI, Open AI(Gemini, Groq, Mistral) 동시 호출, 세션 처리 |
 | 사양 | 유휴서버 그대로, 메모리 128GB, SSD 960GB × 2 |
 | 구성 | 2대 운영 + 1대 예비, 앞단 부하 분산 |
 

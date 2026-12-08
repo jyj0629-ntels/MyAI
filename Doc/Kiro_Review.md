@@ -29,8 +29,8 @@
 |---|---|---|
 | 1. GUI 질문 입력 | 충족 | `ai.py::chat()`에서 질문 수신·검증 |
 | 2. 로컬 LLM 선호도/테마 검토 | 부분 | 키워드 Config화·빈도 임계값 도입, 단 분류가 키워드 매칭·빈도 로직 미연결 |
-| 3. Public AI별 Prompt 생성 | 부분 | provider별 분기 구조 있음, 런타임엔 단일 프롬프트 재사용 |
-| 4. 각 Public AI로 Request 전송 | 충족 | 병렬 팬아웃, ollama 제외 |
+| 3. Open AI별 Prompt 생성 | 부분 | provider별 분기 구조 있음, 런타임엔 단일 프롬프트 재사용 |
+| 4. 각 Open AI로 Request 전송 | 충족 | 병렬 팬아웃, ollama 제외 |
 | 5. 로컬 LLM Think 요약 | 충족 | think=true 유지, provider 교체 지원 |
 | 6. 요약 취합 + Consensus % | 위반 | 통신사 하드코딩 부활, consensus %는 문자열 유사도 |
 | 7. DB 저장 + 이력 관리 | 충족 | chat_history 등 저장 |

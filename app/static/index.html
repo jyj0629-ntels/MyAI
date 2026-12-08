@@ -779,7 +779,7 @@
 
       <section class="workspace">
         <aside class="panel sidebar">
-          <h3>연결된 Public AI</h3>
+          <h3>연결된 Open AI</h3>
           <div class="provider-list" id="providerList"></div>
 
           <div class="module-card">
@@ -848,7 +848,7 @@
           <h4>핵심 기능</h4>
           <ul>
             <li>사용자 선호도 기반 맞춤형 프롬프트 생성</li>
-            <li>다중 Public AI 동시 비교</li>
+            <li>다중 Open AI 동시 비교</li>
             <li>DB 및 메모리 기반 개인화 학습</li>
             <li>표/리스트/브리핑 응답 포맷 커스터마이징</li>
           </ul>
@@ -880,7 +880,7 @@
   <div class="response-modal" id="responseModal" aria-hidden="true">
     <div class="response-modal-card">
       <div class="response-modal-header">
-        <h3>Public AI 응답 비교 상세</h3>
+        <h3>Open AI 응답 비교 상세</h3>
         <button class="secondary-btn" id="closeResponseModalBtn" type="button">닫기</button>
       </div>
       <div class="response-modal-body">
@@ -931,7 +931,7 @@
       providerResponseGrid.innerHTML = '';
 
       if (!Array.isArray(providerResponses) || !providerResponses.length) {
-        providerResponseGrid.innerHTML = '<div class="provider-response-box"><div class="provider-response-label">응답 정보</div><pre class="provider-response-text">저장된 Public AI 응답이 없습니다.</pre></div>';
+        providerResponseGrid.innerHTML = '<div class="provider-response-box"><div class="provider-response-label">응답 정보</div><pre class="provider-response-text">저장된 Open AI 응답이 없습니다.</pre></div>';
         responseModal.classList.add('visible');
         responseModal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
@@ -999,7 +999,7 @@
 
       if (hasPopup) {
         bubble.classList.add('ai-summary');
-        bubble.title = '클릭하면 각 Public AI 응답과 Local LLM 생성 프롬프트를 확인할 수 있습니다.';
+        bubble.title = '클릭하면 각 Open AI 응답과 Local LLM 생성 프롬프트를 확인할 수 있습니다.';
       } else if (hasPrompt) {
         bubble.style.cursor = 'pointer';
         bubble.title = '클릭하면 이 질문에 사용된 Local LLM 생성 프롬프트를 확인할 수 있습니다.';
@@ -1178,7 +1178,7 @@
           const promptMeta = { generatedPrompt: item.generated_prompt || '', hasPromptInfo: true };
           addMessage('user', item.question, promptMeta);
 
-          // 1순위: DB에 저장된 Public AI 응답(JSON). 컨테이너를 재생성해도 유지된다.
+          // 1순위: DB에 저장된 Open AI 응답(JSON). 컨테이너를 재생성해도 유지된다.
           let providerResponses = [];
           if (item.provider_responses_json) {
             try {
